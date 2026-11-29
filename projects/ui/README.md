@@ -10,14 +10,18 @@
 тож імпорт усюди `from '@mr/ui'`.
 
 ```bash
-npm install @mr/ui@npm:@andrii2706/mr-ui     # у package.json: "@mr/ui": "npm:@andrii2706/mr-ui@^0.2.0"
+npm install @mr/ui@npm:@andrii2706/mr-ui     # у package.json: "@mr/ui": "npm:@andrii2706/mr-ui@^0.4.0"
 ```
 
 - `.npmrc` поруч із `package.json` — `@andrii2706:registry=https://npm.pkg.github.com` і
   `//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}`; сам токен — лише у змінній середовища.
-- `styles.css` — `@import 'tailwindcss';`, потім `@import '@mr/ui/theme.css';` і `@source '../node_modules/@mr/ui';`
-  (без `@source` Tailwind не побачить класи всередині компонентів пакета).
-- `index.html` — `<html lang="uk" data-theme="projects">`; теми: `portal` · `oblik` · `kadry` · `projects`.
+- `styles.css` — `@import 'tailwindcss';`, потім `@import '@mr/ui/theme.css';`, `@source '../node_modules/@mr/ui';`
+  (без `@source` Tailwind не побачить класи всередині компонентів пакета) і шрифти
+  `@import '@fontsource-variable/onest'; @import '@fontsource-variable/unbounded'; @import '@fontsource-variable/geist-mono';`.
+  Власних кольорів застосунок не тримає: лише токени бібліотеки (`bg-surface`, `text-muted`, `brand-600`, `text-on-brand`…).
+- Темна тема: `UiThemeService` інжектнути в корені, `<ui-theme-toggle />` — у верхню панель; у server.ts перед відправкою
+  HTML — `withThemeAttribute(html, themeFromCookieHeader(req.headers.cookie))`.
+- `index.html` — `<html lang="uk" data-theme="projects">`; теми: `portal`, `projects` (Аврора), `oblik`, `kadry` (Строгий).
 - Корінь застосунку — `<ui-skip-link />` першим, далі `<main id="main" tabindex="-1">` і `<ui-long-action-host />`.
   Інжектнути `A11ySettingsService` у корені: тоді вибір людини з «Доступність» застосовується сам.
 
@@ -25,7 +29,9 @@ npm install @mr/ui@npm:@andrii2706/mr-ui     # у package.json: "@mr/ui": "npm:@
 
 | Що                | Як                                                                                                                              |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Тема модуля       | `theme.css`: 4 теми daisyUI, виправлений контраст рамок і плейсхолдерів, фокус, цілі ≥ 24 px, менше руху, Windows high contrast |
+| Тема модуля       | `theme.css`: Аврора і Строгий, світла й темна, токени й класи всіх застосунків, контраст, фокус, цілі ≥ 24 px, менше руху       |
+| Світла / темна    | `UiThemeService`, `<ui-theme-toggle />`, `<ui-theme-picker />`; SSR — `withThemeAttribute()`                                     |
+| Порожній стан     | `<ui-empty-state icon="users" title="…" text="…">кнопки</ui-empty-state>`                                                       |
 | «Доступність»     | `<ui-a11y-panel />`, `A11ySettingsService` — розмір тексту, контраст, рух, посилання, інтервали, фокус; спільне для домену      |
 | Перейти до змісту | `<ui-skip-link target="main" />`                                                                                                |
 | Оголошення        | `AnnouncerService.polite()` / `.assertive()`                                                                                    |

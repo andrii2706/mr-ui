@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { uiLeavesPage, uiLeavingText, uiOpenModules, uiSwitcherLinks } from './apps.utils';
+import {
+  uiLeavesPage,
+  uiLeavingText,
+  uiOpenModules,
+  uiSwitcherItems,
+  uiSwitcherLinks,
+} from './apps.utils';
 
 describe('apps.utils', () => {
   it('перемикач: портал і відкриті модулі, крім поточного', () => {
@@ -12,6 +18,12 @@ describe('apps.utils', () => {
     expect(uiSwitcherLinks('portal', ['projects']).map((a) => a.href)).toEqual([
       '/api/portal/sso/projects',
     ]);
+  });
+
+  it('перемикач нового вигляду: поточний модуль на своєму місці, позначений', () => {
+    const items = uiSwitcherItems('kadry', ['oblik']);
+    expect(items.map((a) => a.id)).toEqual(['portal', 'oblik', 'kadry']);
+    expect(items.filter((a) => a.current).map((a) => a.id)).toEqual(['kadry']);
   });
 
   it('відкриті модулі з відповіді порталу; помилка — жодного', () => {

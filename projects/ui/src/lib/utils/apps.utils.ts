@@ -7,6 +7,20 @@ export function uiSwitcherLinks(current: AppIconId, open: readonly string[]): Ui
   return UI_APPS.filter((a) => a.id !== current && (a.id === 'portal' || open.includes(a.id)));
 }
 
+/**
+ * The switcher of the new look: the portal, then every module the account may open — this one too, marked as the
+ * current (no link: it is where the person is).
+ */
+export function uiSwitcherItems(
+  current: AppIconId,
+  open: readonly string[],
+): (UiAppInfo & { current: boolean })[] {
+  return UI_APPS.filter((a) => a.id === current || a.id === 'portal' || open.includes(a.id)).map((a) => ({
+    ...a,
+    current: a.id === current,
+  }));
+}
+
 /** The open modules from the answer of the portal; anything else (no session, an error) — none. */
 export function uiOpenModules(answer: unknown): string[] {
   const modules = (answer as Partial<UiAccessAnswer> | null)?.modules;

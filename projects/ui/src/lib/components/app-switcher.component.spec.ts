@@ -17,7 +17,7 @@ describe('UiAppSwitcherComponent — інші застосунки домену'
     return { fixture, el: fixture.nativeElement as HTMLElement, fetchMock };
   }
 
-  it('портал і відкриті модулі акаунта, без поточного; модуль — через SSO порталу', async () => {
+  it('портал і відкриті модулі акаунта посиланнями, поточний — позначений без посилання; модуль — через SSO порталу', async () => {
     const { el, fetchMock } = await render('kadry', {
       modules: [
         { id: 'oblik', state: 'open' },
@@ -34,7 +34,8 @@ describe('UiAppSwitcherComponent — інші застосунки домену'
       ['Портал', '/'],
       ['Військовий облік', '/api/portal/sso/oblik'],
     ]);
-    expect(el.querySelector('nav')?.getAttribute('aria-label')).toBe('Застосунки');
+    expect(el.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe('Облік працівників');
+    expect(el.querySelector('nav')?.getAttribute('aria-label')).toBe('Модулі');
   });
 
   it('без сесії порталу — лише «Портал»; клік — заставка «Повертаємо на портал…»', async () => {

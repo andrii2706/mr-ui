@@ -11,6 +11,7 @@ import { A11Y_SWITCHES, A11Y_TEXT_SIZES } from '../constants/a11y.constants';
 import type { A11ySwitch, A11yTextSize } from '../interfaces/a11y.interface';
 import { A11ySettingsService } from '../services/a11y-settings.service';
 import { AnnouncerService } from '../services/announcer.service';
+import { UiThemePickerComponent } from './theme-picker.component';
 
 /**
  * «Доступність» — the panel of the settings a person turns on for himself. Every change is applied at once in every
@@ -20,10 +21,12 @@ import { AnnouncerService } from '../services/announcer.service';
 @Component({
   selector: 'ui-a11y-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [UiThemePickerComponent],
   host: { class: 'block' },
   template: `
-    <div class="overflow-hidden rounded-2xl border border-line bg-base-100">
-      <div class="flex flex-wrap items-start gap-4 px-5 py-4">
+    <div class="overflow-hidden rounded-box border border-line bg-surface">
+      <ui-theme-picker class="px-5 py-4" />
+      <div class="flex flex-wrap items-start gap-4 border-t border-line px-5 py-4">
         <div class="min-w-0 flex-1">
           <p id="ui-a11y-text" class="font-medium">Розмір тексту</p>
           <p class="mt-0.5 text-sm text-muted">

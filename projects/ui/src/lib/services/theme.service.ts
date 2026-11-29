@@ -2,7 +2,13 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { THEME_ATTRIBUTE, THEME_STORAGE_KEY } from '../constants/theme.constants';
 import type { UiThemeMode } from '../interfaces/theme.interface';
-import { effectiveDark, parseThemeMode, themeAttribute, themeCookie, toggledMode } from '../utils/theme.utils';
+import {
+  effectiveDark,
+  parseThemeMode,
+  themeAttribute,
+  themeCookie,
+  toggledMode,
+} from '../utils/theme.utils';
 
 /**
  * Світла чи темна: a person's choice for the whole domain (the portal and every module) — localStorage for the

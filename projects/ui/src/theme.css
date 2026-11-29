@@ -150,7 +150,9 @@
 
 /* Tailwind reads the tokens through the variables (inline: the utilities follow light and dark at once) */
 @theme inline {
-  --font-sans: 'Onest Variable', 'Onest', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans:
+    'Onest Variable', 'Onest', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial,
+    sans-serif;
   --font-display: var(--ui-font-display);
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
@@ -185,7 +187,8 @@
 
 /* the shape and the type of the two styles */
 :root {
-  --ui-font-display: 'Unbounded Variable', 'Unbounded', 'Onest Variable', 'Onest', system-ui, sans-serif;
+  --ui-font-display:
+    'Unbounded Variable', 'Unbounded', 'Onest Variable', 'Onest', system-ui, sans-serif;
   --ui-title-weight: 600;
   --ui-title-tracking: -0.02em;
   --ui-radius-box: 18px;
@@ -223,7 +226,11 @@
   --ui-glass: blur(22px) saturate(1.4);
   --ui-shadow: 0 10px 30px -18px rgb(60 30 160 / 0.45);
   --ui-shadow-lg: 0 18px 50px -30px rgb(60 30 160 / 0.5);
-  --ui-bg-image: radial-gradient(40% 45% at 8% 6%, #dccfff 0, transparent 70%), radial-gradient(35% 40% at 92% 4%, #c4ecff 0, transparent 70%), radial-gradient(45% 50% at 75% 100%, #ffdcee 0, transparent 70%), radial-gradient(30% 35% at 25% 95%, #d7f6ea 0, transparent 70%);
+  --ui-bg-image:
+    radial-gradient(40% 45% at 8% 6%, #dccfff 0, transparent 70%),
+    radial-gradient(35% 40% at 92% 4%, #c4ecff 0, transparent 70%),
+    radial-gradient(45% 50% at 75% 100%, #ffdcee 0, transparent 70%),
+    radial-gradient(30% 35% at 25% 95%, #d7f6ea 0, transparent 70%);
   --ui-scrim: rgb(28 23 51 / 0.4);
   --ui-field: #8f89a8;
   --ui-placeholder: #6b6588;
@@ -257,7 +264,11 @@
   --ui-glass: none;
   --ui-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
   --ui-shadow-lg: 0 1px 2px rgb(16 24 40 / 0.05);
-  --ui-bg-image: radial-gradient(60% 40% at 0% 0%, color-mix(in srgb, var(--ui-brand-600) 7%, transparent), transparent 70%);
+  --ui-bg-image: radial-gradient(
+    60% 40% at 0% 0%,
+    color-mix(in srgb, var(--ui-brand-600) 7%, transparent),
+    transparent 70%
+  );
   --ui-scrim: rgb(16 20 30 / 0.4);
   --ui-field: #8a909e;
   --ui-placeholder: #646b7a;
@@ -306,7 +317,11 @@
     --ui-glass: blur(22px) saturate(1.4);
     --ui-shadow: 0 12px 30px -18px rgb(0 0 0 / 0.8);
     --ui-shadow-lg: 0 20px 60px -30px rgb(0 0 0 / 0.9);
-    --ui-bg-image: radial-gradient(40% 45% at 8% 6%, rgb(58 31 160 / 0.75) 0, transparent 70%), radial-gradient(35% 40% at 92% 4%, rgb(12 76 108 / 0.75) 0, transparent 70%), radial-gradient(45% 50% at 75% 100%, rgb(93 26 76 / 0.75) 0, transparent 70%), radial-gradient(30% 35% at 25% 95%, rgb(15 74 58 / 0.7) 0, transparent 70%);
+    --ui-bg-image:
+      radial-gradient(40% 45% at 8% 6%, rgb(58 31 160 / 0.75) 0, transparent 70%),
+      radial-gradient(35% 40% at 92% 4%, rgb(12 76 108 / 0.75) 0, transparent 70%),
+      radial-gradient(45% 50% at 75% 100%, rgb(93 26 76 / 0.75) 0, transparent 70%),
+      radial-gradient(30% 35% at 25% 95%, rgb(15 74 58 / 0.7) 0, transparent 70%);
     --ui-scrim: rgb(0 0 0 / 0.6);
     --ui-field: #716aa6;
     --ui-placeholder: #9a93bf;
@@ -340,7 +355,11 @@
     --ui-glass: none;
     --ui-shadow: none;
     --ui-shadow-lg: none;
-    --ui-bg-image: radial-gradient(60% 40% at 0% 0%, color-mix(in srgb, var(--ui-brand-600) 9%, transparent), transparent 70%);
+    --ui-bg-image: radial-gradient(
+      60% 40% at 0% 0%,
+      color-mix(in srgb, var(--ui-brand-600) 9%, transparent),
+      transparent 70%
+    );
     --ui-scrim: rgb(0 0 0 / 0.6);
     --ui-field: #666d80;
     --ui-placeholder: #8a90a0;
@@ -389,7 +408,11 @@
   --ui-glass: blur(22px) saturate(1.4);
   --ui-shadow: 0 12px 30px -18px rgb(0 0 0 / 0.8);
   --ui-shadow-lg: 0 20px 60px -30px rgb(0 0 0 / 0.9);
-  --ui-bg-image: radial-gradient(40% 45% at 8% 6%, rgb(58 31 160 / 0.75) 0, transparent 70%), radial-gradient(35% 40% at 92% 4%, rgb(12 76 108 / 0.75) 0, transparent 70%), radial-gradient(45% 50% at 75% 100%, rgb(93 26 76 / 0.75) 0, transparent 70%), radial-gradient(30% 35% at 25% 95%, rgb(15 74 58 / 0.7) 0, transparent 70%);
+  --ui-bg-image:
+    radial-gradient(40% 45% at 8% 6%, rgb(58 31 160 / 0.75) 0, transparent 70%),
+    radial-gradient(35% 40% at 92% 4%, rgb(12 76 108 / 0.75) 0, transparent 70%),
+    radial-gradient(45% 50% at 75% 100%, rgb(93 26 76 / 0.75) 0, transparent 70%),
+    radial-gradient(30% 35% at 25% 95%, rgb(15 74 58 / 0.7) 0, transparent 70%);
   --ui-scrim: rgb(0 0 0 / 0.6);
   --ui-field: #716aa6;
   --ui-placeholder: #9a93bf;
@@ -423,7 +446,11 @@
   --ui-glass: none;
   --ui-shadow: none;
   --ui-shadow-lg: none;
-  --ui-bg-image: radial-gradient(60% 40% at 0% 0%, color-mix(in srgb, var(--ui-brand-600) 9%, transparent), transparent 70%);
+  --ui-bg-image: radial-gradient(
+    60% 40% at 0% 0%,
+    color-mix(in srgb, var(--ui-brand-600) 9%, transparent),
+    transparent 70%
+  );
   --ui-scrim: rgb(0 0 0 / 0.6);
   --ui-field: #666d80;
   --ui-placeholder: #8a90a0;

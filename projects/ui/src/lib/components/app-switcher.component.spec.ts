@@ -34,7 +34,9 @@ describe('UiAppSwitcherComponent — інші застосунки домену'
       ['Портал', '/'],
       ['Військовий облік', '/api/portal/sso/oblik'],
     ]);
-    expect(el.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe('Облік працівників');
+    expect(el.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe(
+      'Облік працівників',
+    );
     expect(el.querySelector('nav')?.getAttribute('aria-label')).toBe('Модулі');
   });
 

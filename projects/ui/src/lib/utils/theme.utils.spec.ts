@@ -30,7 +30,9 @@ describe('theme utils', () => {
   });
 
   it('writes and clears the cookie for the whole domain', () => {
-    expect(themeCookie('dark', true)).toContain('mr_mode=dark; Path=/; SameSite=Lax; Secure; Max-Age=');
+    expect(themeCookie('dark', true)).toContain(
+      'mr_mode=dark; Path=/; SameSite=Lax; Secure; Max-Age=',
+    );
     expect(themeCookie('system', false)).toContain('Max-Age=0');
   });
 
@@ -42,7 +44,9 @@ describe('theme utils', () => {
 
   it('puts data-mode on the html tag once', () => {
     const html = '<!doctype html><html lang="uk" data-theme="oblik"><head></head></html>';
-    expect(withThemeAttribute(html, 'dark')).toContain('<html lang="uk" data-theme="oblik" data-mode="dark">');
+    expect(withThemeAttribute(html, 'dark')).toContain(
+      '<html lang="uk" data-theme="oblik" data-mode="dark">',
+    );
     expect(withThemeAttribute(html, 'system')).toBe(html);
     expect(withThemeAttribute('<html data-mode="light">', 'dark')).toBe('<html data-mode="light">');
   });

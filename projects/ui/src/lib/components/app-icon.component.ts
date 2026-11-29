@@ -69,7 +69,15 @@ let seq = 0;
         }
         @switch (app()) {
           @case ('portal') {
-            <rect x="6.5" y="6.5" width="8.5" height="8.5" rx="2.4" fill="#fff" fill-opacity=".55" />
+            <rect
+              x="6.5"
+              y="6.5"
+              width="8.5"
+              height="8.5"
+              rx="2.4"
+              fill="#fff"
+              fill-opacity=".55"
+            />
             <rect x="17" y="6.5" width="8.5" height="8.5" rx="2.4" fill="#fff" fill-opacity=".8" />
             <rect x="6.5" y="17" width="8.5" height="8.5" rx="2.4" fill="#fff" fill-opacity=".8" />
             <rect x="17" y="17" width="8.5" height="8.5" rx="2.4" fill="#fff" />

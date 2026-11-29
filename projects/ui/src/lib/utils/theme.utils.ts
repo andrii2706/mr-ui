@@ -24,7 +24,9 @@ export function toggledMode(mode: UiThemeMode, systemDark: boolean): UiThemeMode
 /** The cookie for the server (SSR): for the whole domain, a year; «as the system» — removed. */
 export function themeCookie(mode: UiThemeMode, secure: boolean): string {
   const base = `${THEME_COOKIE}=${mode === 'system' ? '' : mode}; Path=/; SameSite=Lax${secure ? '; Secure' : ''}`;
-  return mode === 'system' ? `${base}; Max-Age=0` : `${base}; Max-Age=${THEME_COOKIE_DAYS * 86_400}`;
+  return mode === 'system'
+    ? `${base}; Max-Age=0`
+    : `${base}; Max-Age=${THEME_COOKIE_DAYS * 86_400}`;
 }
 
 /** The choice from a Cookie header (server.ts of an application): what to put on <html>. */

@@ -15,10 +15,12 @@ export function uiSwitcherItems(
   current: AppIconId,
   open: readonly string[],
 ): (UiAppInfo & { current: boolean })[] {
-  return UI_APPS.filter((a) => a.id === current || a.id === 'portal' || open.includes(a.id)).map((a) => ({
-    ...a,
-    current: a.id === current,
-  }));
+  return UI_APPS.filter((a) => a.id === current || a.id === 'portal' || open.includes(a.id)).map(
+    (a) => ({
+      ...a,
+      current: a.id === current,
+    }),
+  );
 }
 
 /** The open modules from the answer of the portal; anything else (no session, an error) — none. */

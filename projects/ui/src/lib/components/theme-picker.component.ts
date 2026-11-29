@@ -52,7 +52,9 @@ export class UiThemePickerComponent {
 
   protected choose(value: UiThemeMode) {
     this.theme.set(value);
-    this.announcer.polite(`Оформлення: ${this.options.find((o) => o.value === value)?.label.toLowerCase()}`);
+    this.announcer.polite(
+      `Оформлення: ${this.options.find((o) => o.value === value)?.label.toLowerCase()}`,
+    );
   }
 
   protected key(event: KeyboardEvent) {

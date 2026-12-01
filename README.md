@@ -16,7 +16,7 @@ npm run build                 # пакет у dist/ui; npm run pack — ще й 
 Бібліотека — приватний пакет **`@andrii2706/mr-ui`** у GitHub Packages. Застосунки ставлять його під іменем `@mr/ui`:
 
 ```json
-"@mr/ui": "npm:@andrii2706/mr-ui@^0.2.0"
+"@mr/ui": "npm:@andrii2706/mr-ui@^0.6.0"
 ```
 
 У пакет потрапляє лише зібраний `dist/ui` (код, типи, `theme.css`, README, CHANGELOG) — без тестів, галереї й `.env`.

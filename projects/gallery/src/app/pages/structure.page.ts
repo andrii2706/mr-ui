@@ -30,7 +30,11 @@ import {
   ],
   template: `
     <ui-breadcrumbs [items]="[{ label: 'Проєкти', link: '/' }, { label: 'Тестовий проєкт' }]" />
-    <ui-page-header class="mt-2" title="Підписки й рахунки" subtitle="Кожен модуль оплачується окремо.">
+    <ui-page-header
+      class="mt-2"
+      title="Підписки й рахунки"
+      subtitle="Кожен модуль оплачується окремо."
+    >
       <ui-segmented [options]="periods" [(value)]="days" label="Період" />
       <ui-button variant="primary" icon="plus">Виставити рахунок</ui-button>
     </ui-page-header>
@@ -45,21 +49,37 @@ import {
         <ui-stepper [steps]="['Файл', 'Перевірка', 'Імпорт']" [current]="step()" />
         <ui-tabs [tabs]="tabs" [(value)]="tab" label="Рахунки" panelId="g-invoices" />
         <div id="g-invoices" role="tabpanel">
-          <ui-table [empty]="tab() === 'off'" emptyTitle="Скасованих рахунків немає" label="Рахунки" [scrollable]="true">
+          <ui-table
+            [empty]="tab() === 'off'"
+            emptyTitle="Скасованих рахунків немає"
+            label="Рахунки"
+            [scrollable]="true"
+          >
             <table class="table-base">
               <thead>
-                <tr><th>Рахунок</th><th>Платник</th><th>Сума</th><th>Стан</th></tr>
+                <tr>
+                  <th>Рахунок</th>
+                  <th>Платник</th>
+                  <th>Сума</th>
+                  <th>Стан</th>
+                </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>№ ОП-2026-00001</td>
-                  <td><span class="flex items-center gap-2"><ui-avatar name="Олена Вигадана" />Олена Вигадана</span></td>
+                  <td>
+                    <span class="flex items-center gap-2"
+                      ><ui-avatar name="Олена Вигадана" />Олена Вигадана</span
+                    >
+                  </td>
                   <td class="tabular-nums">1 477,50 грн</td>
                   <td><ui-badge tone="ok">Оплачено</ui-badge></td>
                 </tr>
                 <tr>
                   <td>№ ОП-2026-00002</td>
-                  <td><span class="flex items-center gap-2"><ui-avatar />Не призначено</span></td>
+                  <td>
+                    <span class="flex items-center gap-2"><ui-avatar />Не призначено</span>
+                  </td>
                   <td class="tabular-nums">690,00 грн</td>
                   <td><ui-badge tone="warning">Чекає оплати</ui-badge></td>
                 </tr>

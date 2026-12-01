@@ -15,18 +15,29 @@ import {
   template: `
     <h1 class="text-[26px] font-semibold">Вікна й повідомлення</h1>
     <p class="mt-1 mb-6 max-w-[720px] text-muted">
-      <code>&lt;ui-confirm-host /&gt;</code> і <code>&lt;ui-toast-host /&gt;</code> стоять один раз у корені
-      застосунку; сторінки кличуть <code>UiConfirmService</code> і <code>UiToastService</code>.
+      <code>&lt;ui-confirm-host /&gt;</code> і <code>&lt;ui-toast-host /&gt;</code> стоять один раз
+      у корені застосунку; сторінки кличуть <code>UiConfirmService</code> і
+      <code>UiToastService</code>.
     </p>
     <section class="card mb-5 p-5">
       <div class="flex flex-wrap gap-3">
         <ui-button (click)="open.set(true)">Відкрити вікно</ui-button>
         <ui-button variant="danger" (click)="ask()">Видалити…</ui-button>
-        <ui-button (click)="toast.success('Рахунок № ОП-2026-00002 виставлено', { action: { label: 'Відкрити', run: noop } })">
+        <ui-button
+          (click)="
+            toast.success('Рахунок № ОП-2026-00002 виставлено', {
+              action: { label: 'Відкрити', run: noop },
+            })
+          "
+        >
           Снекбар: готово
         </ui-button>
-        <ui-button (click)="toast.error('Не збережено: немає з’єднання')">Снекбар: помилка</ui-button>
-        <ui-button (click)="toast.undoable('Задачу переміщено в «Завершено»', noop)">З «Скасувати»</ui-button>
+        <ui-button (click)="toast.error('Не збережено: немає з’єднання')"
+          >Снекбар: помилка</ui-button
+        >
+        <ui-button (click)="toast.undoable('Задачу переміщено в «Завершено»', noop)"
+          >З «Скасувати»</ui-button
+        >
       </div>
       <p class="mt-3 text-sm text-muted" aria-live="polite">Відповідь: {{ answer() }}</p>
     </section>

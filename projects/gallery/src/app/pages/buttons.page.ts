@@ -12,12 +12,18 @@ import {
 @Component({
   selector: 'app-buttons-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [UiButtonComponent, UiButtonLinkDirective, UiChipComponent, UiIconButtonComponent, UiMenuComponent],
+  imports: [
+    UiButtonComponent,
+    UiButtonLinkDirective,
+    UiChipComponent,
+    UiIconButtonComponent,
+    UiMenuComponent,
+  ],
   template: `
     <h1 class="text-[26px] font-semibold">Кнопки й меню</h1>
     <p class="mt-1 mb-6 max-w-[720px] text-muted">
-      <code>&lt;ui-button&gt;</code> — справжня кнопка всередині: форми, Enter і Space, екранні читачі. Посилання, що
-      виглядає як кнопка, — <code>&lt;a uiButton&gt;</code>.
+      <code>&lt;ui-button&gt;</code> — справжня кнопка всередині: форми, Enter і Space, екранні
+      читачі. Посилання, що виглядає як кнопка, — <code>&lt;a uiButton&gt;</code>.
     </p>
 
     <section class="card mb-5 p-5" aria-labelledby="b-variants">

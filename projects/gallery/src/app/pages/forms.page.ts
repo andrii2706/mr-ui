@@ -26,8 +26,8 @@ import {
   template: `
     <h1 class="text-[26px] font-semibold">Поля форм</h1>
     <p class="mt-1 mb-6 max-w-[720px] text-muted">
-      Усі поля працюють з <code>[(value)]</code> і з <code>[formField]</code> Signal Forms; помилка видна, коли поле
-      покинули.
+      Усі поля працюють з <code>[(value)]</code> і з <code>[formField]</code> Signal Forms; помилка
+      видна, коли поле покинули.
     </p>
     <div class="card grid max-w-[880px] gap-5 p-5 sm:grid-cols-2">
       <div>

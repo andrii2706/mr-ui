@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
  * Show it through delayedBusy() so a fast answer shows nothing:
  *
  *   protected readonly loading = delayedBusy(computed(() => this.board.isLoading() && !this.board.hasValue()));
- *   @if (loading()) { <ui-page-loader label="Відкриваємо дошку…" /> } @else if (board.value(); as b) { … }
+ *   @if (loading()) { `<ui-page-loader label="Відкриваємо дошку…" />` } @else if (board.value(); as b) { … }
  */
 @Component({
   selector: 'ui-page-loader',

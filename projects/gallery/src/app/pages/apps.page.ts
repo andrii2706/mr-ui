@@ -137,7 +137,7 @@ export class AppsPage {
     setTimeout(end, 2000);
   }
 
-  protected readonly version = '0.3.0';
+  protected readonly version = '0.6.0';
   protected readonly columns = [
     'uiBusy',
     'ui-page-loader',

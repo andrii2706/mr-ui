@@ -27,6 +27,54 @@
             }
           },
           "defaultConfiguration": "production"
+        },
+        "storybook": {
+          "builder": "@storybook/angular:start-storybook",
+          "options": {
+            "configDir": "projects/ui/.storybook",
+            "browserTarget": "gallery:build",
+            "compodoc": true,
+            "port": 6006,
+            "styles": [
+              "projects/ui/.storybook/storybook.css"
+            ],
+            "experimentalZoneless": true,
+            "compodocArgs": [
+              "-e",
+              "json",
+              "-d",
+              "projects/ui",
+              "--tsconfig",
+              "projects/ui/tsconfig.lib.json",
+              "--disablePrivate",
+              "--disableInternal",
+              "--disableProtected"
+            ]
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular:build-storybook",
+          "options": {
+            "configDir": "projects/ui/.storybook",
+            "browserTarget": "gallery:build",
+            "compodoc": true,
+            "outputDir": "dist/storybook",
+            "styles": [
+              "projects/ui/.storybook/storybook.css"
+            ],
+            "experimentalZoneless": true,
+            "compodocArgs": [
+              "-e",
+              "json",
+              "-d",
+              "projects/ui",
+              "--tsconfig",
+              "projects/ui/tsconfig.lib.json",
+              "--disablePrivate",
+              "--disableInternal",
+              "--disableProtected"
+            ]
+          }
         }
       }
     },

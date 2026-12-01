@@ -1,0 +1,11 @@
+/* Storybook: the library as an application imports it — Tailwind, the fonts, the theme, the classes of its components */
+@import 'tailwindcss';
+@source '../src';
+@import '@fontsource-variable/onest';
+@import '@fontsource-variable/unbounded';
+@import '@fontsource-variable/geist-mono';
+@import '../src/theme.css';
+
+body {
+  font-family: 'Onest Variable', system-ui, sans-serif;
+}

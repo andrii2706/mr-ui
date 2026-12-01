@@ -29,14 +29,14 @@ export function themeCookie(mode: UiThemeMode, secure: boolean): string {
     : `${base}; Max-Age=${THEME_COOKIE_DAYS * 86_400}`;
 }
 
-/** The choice from a Cookie header (server.ts of an application): what to put on <html>. */
+/** The choice from a Cookie header (server.ts of an application): what to put on `<html>`. */
 export function themeFromCookieHeader(header: string | undefined | null): UiThemeMode {
   const match = /(?:^|;\s*)mr_mode=(light|dark)(?:;|$)/.exec(header ?? '');
   return parseThemeMode(match?.[1]);
 }
 
 /**
- * The page of the server with the choice applied: data-mode on the <html> tag (the first one only), nothing else.
+ * The page of the server with the choice applied: data-mode on the `<html>` tag (the first one only), nothing else.
  * Used by server.ts of every application right before it sends the HTML.
  */
 export function withThemeAttribute(html: string, mode: UiThemeMode): string {

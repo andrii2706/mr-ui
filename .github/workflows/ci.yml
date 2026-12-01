@@ -25,3 +25,10 @@ jobs:
       - name: Браузер для перевірки доступності
         run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: npm run a11y
+      - name: Storybook (приклади кожного компонента)
+        run: npm run build-storybook
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storybook
+          path: dist/storybook
+          retention-days: 14

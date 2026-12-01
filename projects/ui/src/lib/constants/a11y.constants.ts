@@ -42,7 +42,7 @@ export const A11Y_SWITCHES: readonly A11ySwitch[] = [
   },
 ];
 
-/** The attributes on <html> the theme (theme.css) reacts to. */
+/** The attributes on `<html>` the theme (theme.css) reacts to. */
 export const A11Y_ATTRIBUTES: Record<keyof A11ySettings, string> = {
   text: 'data-a11y-text',
   contrast: 'data-a11y-contrast',

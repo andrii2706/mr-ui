@@ -27,19 +27,19 @@ npm install @mr/ui@npm:@andrii2706/mr-ui     # у package.json: "@mr/ui": "npm:@
 
 ## Що є (0.1)
 
-| Що                | Як                                                                                                                              |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Тема модуля       | `theme.css`: Аврора і Строгий, світла й темна, токени й класи всіх застосунків, контраст, фокус, цілі ≥ 24 px, менше руху       |
-| Світла / темна    | `UiThemeService`, `<ui-theme-toggle />`, `<ui-theme-picker />`; SSR — `withThemeAttribute()`                                     |
-| Порожній стан     | `<ui-empty-state icon="users" title="…" text="…">кнопки</ui-empty-state>`                                                       |
-| «Доступність»     | `<ui-a11y-panel />`, `A11ySettingsService` — розмір тексту, контраст, рух, посилання, інтервали, фокус; спільне для домену      |
-| Перейти до змісту | `<ui-skip-link target="main" />`                                                                                                |
-| Оголошення        | `AnnouncerService.polite()` / `.assertive()`                                                                                    |
-| Іконки            | `<ui-icon name="calendar" />` (декоративна) або `label="Календар"` (role=img); `<ui-app-icon id="projects" />`                  |
-| Лоадер сторінки   | `delayedBusy()` + `<ui-page-loader label="…" />` — м’ячик daisyUI, після 200 мс, щонайменше 400 мс                              |
-| Кістяк частини    | `<ui-skeleton-list [rows]="3" [avatar]="true" />` або класи `.skeleton`                                                         |
-| Кнопка в роботі   | `<button class="btn btn-primary" [uiBusy]="saving()" [disabled]="saving()">…</button>` — spinner, колір лишається               |
-| Довга дія         | `LongActionService.run('Підписуємо…', () => …)` + `<ui-long-action-host />`; помилка — вікно відкривається знову з даними       |
+| Що                | Як                                                                                                                         |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Тема модуля       | `theme.css`: Аврора і Строгий, світла й темна, токени й класи всіх застосунків, контраст, фокус, цілі ≥ 24 px, менше руху  |
+| Світла / темна    | `UiThemeService`, `<ui-theme-toggle />`, `<ui-theme-picker />`; SSR — `withThemeAttribute()`                               |
+| Порожній стан     | `<ui-empty-state icon="users" title="…" text="…">кнопки</ui-empty-state>`                                                  |
+| «Доступність»     | `<ui-a11y-panel />`, `A11ySettingsService` — розмір тексту, контраст, рух, посилання, інтервали, фокус; спільне для домену |
+| Перейти до змісту | `<ui-skip-link target="main" />`                                                                                           |
+| Оголошення        | `AnnouncerService.polite()` / `.assertive()`                                                                               |
+| Іконки            | `<ui-icon name="calendar" />` (декоративна) або `label="Календар"` (role=img); `<ui-app-icon id="projects" />`             |
+| Лоадер сторінки   | `delayedBusy()` + `<ui-page-loader label="…" />` — м’ячик daisyUI, після 200 мс, щонайменше 400 мс                         |
+| Кістяк частини    | `<ui-skeleton-list [rows]="3" [avatar]="true" />` або класи `.skeleton`                                                    |
+| Кнопка в роботі   | `<button class="btn btn-primary" [uiBusy]="saving()" [disabled]="saving()">…</button>` — spinner, колір лишається          |
+| Довга дія         | `LongActionService.run('Підписуємо…', () => …)` + `<ui-long-action-host />`; помилка — вікно відкривається знову з даними  |
 
 ## Правила
 

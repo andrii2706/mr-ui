@@ -6,9 +6,11 @@ import type { UiIconName } from '../interfaces/icon.interface';
  * An icon of the set. Next to words it is decoration and hidden from screen readers; alone (a button «⋯», a status)
  * give it `label` — then it is an image with a name (WCAG 1.1.1). The colour is the colour of the text around.
  *
- *   <ui-icon name="download" />                       — beside «Завантажити»
- *   <button aria-label="Ще дії"><ui-icon name="more" /></button>
- *   <ui-icon name="alert" label="Прострочено" />       — the icon itself says something
+ * ```html
+ * <ui-icon name="download" />                       — beside «Завантажити»
+ * <button aria-label="Ще дії"><ui-icon name="more" /></button>
+ * <ui-icon name="alert" label="Прострочено" />       — the icon itself says something
+ * ```
  */
 @Component({
   selector: 'ui-icon',

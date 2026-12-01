@@ -6,7 +6,9 @@ import { UiThemeService } from '../services/theme.service';
  * The switch light ↔ dark of the top bar: says what it will do (WCAG 4.1.2 — the name is the action), the choice is
  * kept for the whole domain. «Як у системі» is chosen in «Доступність» (ui-theme-picker).
  *
- *   <ui-theme-toggle />
+ * ```html
+ * <ui-theme-toggle />
+ * ```
  */
 @Component({
   selector: 'ui-theme-toggle',

@@ -6,9 +6,11 @@ import { UiIconComponent } from './icon.component';
  * An empty list or a finished queue: what is (not) here and what to do — never a sad picture without a way out.
  * The buttons go inside.
  *
- *   <ui-empty-state icon="users" title="Ще немає працівників" text="Додайте першого вручну або з файлу.">
- *     <a class="btn btn-primary" routerLink="new">Прийняти працівника</a>
- *   </ui-empty-state>
+ * ```html
+ * <ui-empty-state icon="users" title="Ще немає працівників" text="Додайте першого вручну або з файлу.">
+ *   <a class="btn btn-primary" routerLink="new">Прийняти працівника</a>
+ * </ui-empty-state>
+ * ```
  */
 @Component({
   selector: 'ui-empty-state',

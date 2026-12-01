@@ -8,7 +8,9 @@ import { uiLeavesPage } from '../utils/apps.utils';
  * «Відкриваємо «Облік працівників»…» / «Повертаємо на портал…» — while the next page loads.
  * A new tab (Ctrl, the middle button) leaves this page as it is.
  *
- *   <a href="/api/portal/sso/oblik" uiLeave="Військовий облік" uiLeaveApp="oblik">…</a>
+ * ```html
+ * <a href="/api/portal/sso/oblik" uiLeave="Військовий облік" uiLeaveApp="oblik">…</a>
+ * ```
  */
 @Directive({
   selector: 'a[uiLeave]',

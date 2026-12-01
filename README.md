@@ -44,3 +44,15 @@ npm run build                 # пакет у dist/ui; npm run pack — ще й 
 
 Документація бібліотеки, правила лоадерів і доступності — [projects/ui/README.md](projects/ui/README.md), зміни —
 [projects/ui/CHANGELOG.md](projects/ui/CHANGELOG.md).
+
+## Storybook — приклади для розробників
+
+```bash
+npm run storybook         # http://localhost:6006 — кожен компонент з прикладами, властивостями й перевіркою доступності
+npm run build-storybook   # статична збірка в dist/storybook (CI кладе її артефактом «storybook»)
+```
+
+- Історії лежать у `projects/ui/src/stories/*.stories.ts`, вступ — `introduction.mdx`. Новий компонент бібліотеки
+  приходить разом зі своєю історією.
+- Угорі — перемикачі «Модуль» (тема Аврора / Строгий для кожного застосунку) і «Режим» (світла / темна).
+- Опис властивостей береться з коментарів у коді (compodoc), вкладка «Accessibility» — axe, WCAG 2.2 AA.

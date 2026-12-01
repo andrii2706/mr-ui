@@ -27,7 +27,7 @@ type View = 'days' | 'months' | 'years';
 
 /**
  * The date field of every module: ДД.ММ.РРРР typed or picked in the calendar of the application — the same in every
- * browser (the native <input type="date"> shows mm/dd/yyyy and its own English calendar).
+ * browser (the native `<input type="date">` shows mm/dd/yyyy and its own English calendar).
  * The value: «РРРР-ММ-ДД»; with `withTime` — «РРРР-ММ-ДДTГГ:ХХ» and a column of the hours next to the calendar.
  * A typed text that is not a real date stays the value, so the form can say «Некоректна дата».
  * The title of the calendar switches to the months and to the years (a birth date is three clicks away).
@@ -291,9 +291,9 @@ export class UiDateInputComponent implements FormValueControl<string> {
   /** The hour taken when only the day is picked (with `withTime`). */
   readonly defaultTime = input('09:00');
   readonly placeholder = input('');
-  /** For <label for>. */
+  /** For `<label for>`. */
   readonly inputId = input('');
-  /** Accessible name when there is no visible <label for>. */
+  /** Accessible name when there is no visible `<label for>`. */
   readonly ariaLabel = input('');
   readonly describedBy = input('');
   /** Which edge of the field the calendar keeps to (right — a field at the right edge of a card). */

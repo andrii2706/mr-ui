@@ -17,7 +17,9 @@ import { UiAppIconComponent } from './app-icon.component';
  * open and this one (marked, no link): plain links (the session is shared, no second sign-in) with the cover of
  * leaving. `rail` — only icons from 1024 px to 1279 px (the menu of «Військовий облік» turns into a rail there).
  *
- *   <ui-app-switcher current="kadry" />
+ * ```html
+ * <ui-app-switcher current="kadry" />
+ * ```
  */
 @Component({
   selector: 'ui-app-switcher',

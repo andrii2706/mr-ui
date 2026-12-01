@@ -22,6 +22,26 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/loaders.page').then((m) => m.LoadersPage),
   },
   {
+    path: 'buttons',
+    title: 'Кнопки й меню · @mr/ui',
+    loadComponent: () => import('./pages/buttons.page').then((m) => m.ButtonsPage),
+  },
+  {
+    path: 'forms',
+    title: 'Поля форм · @mr/ui',
+    loadComponent: () => import('./pages/forms.page').then((m) => m.FormsPage),
+  },
+  {
+    path: 'overlays',
+    title: 'Вікна й повідомлення · @mr/ui',
+    loadComponent: () => import('./pages/overlays.page').then((m) => m.OverlaysPage),
+  },
+  {
+    path: 'structure',
+    title: 'Сторінка й таблиці · @mr/ui',
+    loadComponent: () => import('./pages/structure.page').then((m) => m.StructurePage),
+  },
+  {
     path: 'dates',
     title: 'Поле дати · @mr/ui',
     loadComponent: () => import('./pages/dates.page').then((m) => m.DatesPage),

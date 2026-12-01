@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Вступ" />
+
+# @mr/ui
+
+Бібліотека інтерфейсу платформи «Облік персоналу»: портал, військовий облік, облік працівників, керування
+проєктами. Кожен компонент тут — з прикладами, властивостями (вкладка «Controls») і перевіркою доступності
+(вкладка «Accessibility», WCAG 2.2 AA).
+
+## Підключення в застосунку
+
+1. `.npmrc`: `@andrii2706:registry=https://npm.pkg.github.com` і `//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}`.
+2. `package.json`: `"@mr/ui": "npm:@andrii2706/mr-ui@^0.6.0"`; імпорт — `import { UiButtonComponent } from '@mr/ui'`.
+3. `styles.css`: `@import 'tailwindcss'; @import '@mr/ui/theme.css'; @source '../node_modules/@mr/ui';`
+4. Корінь застосунку: `<ui-skip-link />`, `<ui-toast-host />`, `<ui-confirm-host />`, `<ui-long-action-host />`.
+
+## Правила
+
+- Кнопка — завжди `<ui-button>` (дія) або `<a uiButton>` (перехід). Кнопка-іконка — `<ui-icon-button>` з `label`.
+- Питання «точно?» — `UiConfirmService`, ніколи `window.confirm`. Повідомлення після дії — `UiToastService`.
+- Списки — `<ui-select>`; дати — `<ui-date-input>`; телефон — `<ui-phone-input>`; поле з підписом — `<ui-form-field>`.
+- Тема модуля — `data-theme` на `<html>` (перемикач «Модуль» угорі), світла/темна — `data-mode` («Режим»).
+- Застосунки не тримають власних копій цих компонентів: зміна вигляду — тут, нова версія — тег `v*`.

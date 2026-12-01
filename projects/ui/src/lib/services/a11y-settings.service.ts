@@ -6,7 +6,7 @@ import { a11yAttributes, a11yChanged, parseA11y } from '../utils/a11y.utils';
 
 /**
  * «Доступність»: the choice of a person, kept in the browser under one key for the whole domain — the portal and
- * every module read the same value, so the text grows everywhere at once. Applied as attributes on <html>
+ * every module read the same value, so the text grows everywhere at once. Applied as attributes on `<html>`
  * (theme.css does the rest). A change in another tab or module comes in through the «storage» event.
  */
 @Injectable({ providedIn: 'root' })

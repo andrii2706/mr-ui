@@ -6,7 +6,9 @@ import {
   UiAppIconComponent,
   UiLongActionHostComponent,
   UiActivityHostComponent,
+  UiConfirmHostComponent,
   UiSkipLinkComponent,
+  UiToastHostComponent,
   type AppIconId,
 } from '@mr/ui';
 import { MODULES, NAV } from './shared/gallery.constants';
@@ -23,9 +25,13 @@ import { MODULES, NAV } from './shared/gallery.constants';
     UiLongActionHostComponent,
     UiActivityHostComponent,
     UiAppIconComponent,
+    UiConfirmHostComponent,
+    UiToastHostComponent,
   ],
   template: `
     <ui-skip-link />
+    <ui-toast-host />
+    <ui-confirm-host />
     <div class="flex min-h-screen flex-col md:flex-row">
       <aside class="border-line bg-[#fbfbf9] px-3 py-4 md:w-60 md:shrink-0 md:border-r">
         <div class="flex items-center gap-2.5 px-2 pb-4">
@@ -105,7 +111,7 @@ export class AppComponent {
   protected readonly a11y = inject(A11ySettingsService);
   protected readonly nav = NAV;
   protected readonly modules = MODULES;
-  protected readonly version = '0.3.0';
+  protected readonly version = '0.6.0';
   protected readonly theme = signal<AppIconId>('projects');
 
   protected setTheme(id: AppIconId) {

@@ -1,6 +1,6 @@
 /**
  * The icons of the platform — one set for every application (24×24, stroke 1.75, round ends; no outside library,
- * no font). Draw them with <ui-icon name="…" />; a new icon goes here, not into a template.
+ * no font). Draw them with `<ui-icon name="…" />`; a new icon goes here, not into a template.
  */
 export const ICON_PATHS = {
   dashboard: 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z',

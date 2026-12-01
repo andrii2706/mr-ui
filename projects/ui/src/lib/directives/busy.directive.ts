@@ -6,7 +6,9 @@ import { delayedBusy } from '../utils/loading.utils';
  * The button keeps its own [disabled] (the template decides when it is not pressable) and its own words
  * («Створюю…»); the width does not jump.
  *
- *   <button class="btn btn-primary" [uiBusy]="saving()" [disabled]="saving()">{{ saving() ? 'Створюю…' : 'Створити' }}</button>
+ * ```html
+ * <button class="btn btn-primary" [uiBusy]="saving()" [disabled]="saving()">{{ saving() ? 'Створюю…' : 'Створити' }}</button>
+ * ```
  */
 @Directive({
   selector: '[uiBusy]',

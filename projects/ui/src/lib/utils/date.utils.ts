@@ -65,3 +65,14 @@ export function uiTimeSlots(step = UI_TIME_STEP_MINUTES): string[] {
 export function uiTodayIso(now = new Date()): string {
   return uiToIso(now.getFullYear(), now.getMonth() + 1, now.getDate());
 }
+
+/**
+ * Time typed as digits only: the first two are the hours, the next two the minutes — «1430» → «14:30».
+ * A first digit 3–9 can only be an hour of one digit: «930» → «09:30».
+ */
+export function uiMaskTimeInput(raw: string): string {
+  let digits = raw.replace(/\D/g, '');
+  if (/^[3-9]/.test(digits)) digits = `0${digits}`;
+  digits = digits.slice(0, 4);
+  return digits.length <= 2 ? digits : `${digits.slice(0, 2)}:${digits.slice(2)}`;
+}

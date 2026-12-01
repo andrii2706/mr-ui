@@ -26,7 +26,7 @@ export function parseA11y(raw: string | null | undefined): A11ySettings {
   };
 }
 
-/** The attributes for <html>: only what differs from the default is set; the rest is removed. */
+/** The attributes for `<html>`: only what differs from the default is set; the rest is removed. */
 export function a11yAttributes(settings: A11ySettings): Record<string, string | null> {
   return {
     [A11Y_ATTRIBUTES.text]: settings.text === 'md' ? null : settings.text,

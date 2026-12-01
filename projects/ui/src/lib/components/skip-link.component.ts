@@ -14,7 +14,7 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 })
 export class UiSkipLinkComponent {
   private readonly document = inject(DOCUMENT);
-  /** the id of the main region (<main id="main">) */
+  /** the id of the main region (`<main id="main">`) */
   readonly target = input('main');
 
   protected jump(event: Event) {

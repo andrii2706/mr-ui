@@ -1,5 +1,31 @@
 # Зміни @mr/ui
 
+## 0.6.0 — усі спільні компоненти в бібліотеці, Storybook
+
+Застосунки (портал, військовий облік, облік працівників, проєкти) більше не тримають власних копій — усе нижче
+тепер тільки тут.
+
+- **Кнопки**: `ui-button` (primary · secondary · ghost · danger · link, sm, icon, busy, усі aria-атрибути),
+  `a[uiButton]` — посилання у вигляді кнопки, `ui-icon-button`, `ui-chip` (фільтр з aria-pressed), `ui-menu` («⋯»).
+- **Вікна й повідомлення**: `ui-modal`, `UiConfirmService` + `ui-confirm-host` (замість window.confirm і
+  «зміни не збережено»), `UiToastService` + `ui-toast-host` (снекбари, «Скасувати» з кільцем часу), `ui-alert`.
+- **Поля форм**: `ui-select` (пошук від 9 пунктів, люди, квадрати, «—», [formField]), `ui-password-input`,
+  `ui-form-field`, `ui-phone-input`, `ui-time-input`, `ui-code-input`, `ui-suggest-input`, `ui-checkbox` (і перемикач).
+- **Сторінка**: `ui-page-header`, `ui-breadcrumbs`, `ui-nav-item`, `ui-tabs`, `ui-segmented`, `ui-stepper`,
+  `ui-table` (кістяк, порожньо, прокрутка), `ui-badge`, `ui-avatar`, `ui-copyright`.
+- **Вхід з кодом**: `ui-qr-code`, `ui-two-factor-setup`, `ui-recovery-codes`; утиліти `uiNormalizeCode`, `uiQrPath`,
+  `uiGroupedSecret`, `uiRecoveryCodesText`, `uiSaveText`; телефон — `uiSplitPhone`, `uiJoinPhone`, `uiFormatPhone`.
+- **Storybook**: `npm run storybook` — кожен компонент з прикладами, властивостями з коментарів коду й перевіркою
+  доступності; теми модулів і темний режим перемикаються вгорі.
+- peerDependencies: `@angular/forms`, `@angular/router`.
+
+## 0.5.0 — фільтри, кнопки-посилання, прапорці
+
+- `.chip` — кнопка-фільтр («Лише мої», «Проблеми», типи задач): `aria-pressed="true"` чи `.is-active` — обрано.
+- `.link-btn` (+ `.link-btn-muted`, `.link-btn-danger`) — кнопка, що виглядає як посилання: «Додати опис», «Скасувати».
+- `.checkbox`, `.radio` — рідні прапорець і перемикач у кольорі модуля, 16 px.
+- `.segmented-item[aria-checked='true']` — обраний пункт перемикача з `role="radio"`.
+
 ## 0.4.0 — новий вигляд
 
 - Два стилі на одних токенах: **Аврора** (портал, «Керування проєктами»: м’яке сяйво на тлі, скляні картки, округлі

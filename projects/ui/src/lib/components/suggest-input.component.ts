@@ -62,7 +62,7 @@ let nextId = 0;
             [attr.aria-selected]="i === active()"
             (mousedown)="$event.preventDefault()"
             (mouseenter)="active.set(i)"
-            (click)="pick(o)"
+            (click)="$event.preventDefault(); pick(o)"
           >
             <span class="block">{{ o.label }}</span>
             @if (o.hint) {
@@ -112,7 +112,10 @@ export class UiSuggestInputComponent implements FormValueControl<string> {
   }
 
   protected onInput(event: Event) {
-    this.value.set((event.target as HTMLInputElement).value);
+    const text = (event.target as HTMLInputElement).value;
+    // no new text (e.g. the phone keyboard commits its word after a pick) — not typing
+    if (text === this.value()) return;
+    this.value.set(text);
     this.open.set(true);
     this.active.set(-1);
   }
@@ -140,8 +143,14 @@ export class UiSuggestInputComponent implements FormValueControl<string> {
     }
   }
 
+  /**
+   * The click on an option is cancelled: inside a `<label>` (ui-form-field) its activation would focus
+   * the input again, and the focus opens the list right after the pick.
+   */
   protected pick(o: SelectOption) {
     this.value.set(o.label);
+    // the field shows the pick at once, not on the next render, so a late input event cannot bring back the typed text
+    this.field().nativeElement.value = o.label;
     this.open.set(false);
     this.active.set(-1);
     this.touch.emit();

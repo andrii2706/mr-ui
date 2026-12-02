@@ -95,6 +95,7 @@
     [style.left.px]="place()?.left ?? null"
     [style.width.px]="place()?.width ?? null"
     [style.transform]="place()?.up ? 'translateY(-100%)' : null"
+    (click)="onPanelClick($event)"
   >
     @if (open()) {
       <div

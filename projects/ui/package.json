@@ -1,6 +1,6 @@
 {
   "name": "@andrii2706/mr-ui",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Бібліотека інтерфейсу платформи «Облік персоналу»: daisyUI + Angular CDK, WCAG 2.2 AA",
   "license": "UNLICENSED",
   "repository": {

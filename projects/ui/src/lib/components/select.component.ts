@@ -246,12 +246,26 @@ export class UiSelectComponent implements FormValueControl<string> {
 
   private readonly onResize = () => this.close();
 
+  /**
+   * The panel is a DOM child of the field: inside a `<label>` (ui-form-field) the browser forwards a click in it to the
+   * trigger, which would open the list again right after a pick. Only the search box's own label keeps its click.
+   */
+  protected onPanelClick(event: MouseEvent) {
+    const panel = this.panel().nativeElement;
+    const label = (event.target as Element).closest('label');
+    if (!label || !panel.contains(label)) event.preventDefault();
+    // on a phone the panel covers the screen: a tap on the dim around the sheet closes it (on click, not on
+    // pointerdown — else the rest of the tap lands on the page under the sheet and takes the focus)
+    if (event.target === panel) this.close(true);
+  }
+
   private readonly onPointerDown = (event: PointerEvent) => {
     const target = event.target as Node;
     const panel = this.panel().nativeElement;
-    // on a phone the panel covers the screen: a tap on the dim around the sheet closes it
-    if (target === panel) return this.close(true);
-    if (panel.contains(target) || this.button().nativeElement.contains(target)) return;
+    const button = this.button().nativeElement;
+    if (panel.contains(target) || button.contains(target)) return;
+    // a label of the field forwards its click to the trigger, and the toggle closes the list
+    if ([...(button.labels ?? [])].some((l) => l.contains(target))) return;
     this.close();
   };
 }

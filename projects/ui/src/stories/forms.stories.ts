@@ -20,6 +20,14 @@ const people: SelectOption[] = [
   { value: 'p2', label: 'Тарас Приклад', person: 'Тарас Приклад' },
   { value: '', label: 'Не призначено', empty: true },
 ];
+const ranks: SelectOption[] = [
+  { value: '2', label: 'солдат', group: 'Чинні звання' },
+  { value: '3', label: 'старший солдат', group: 'Чинні звання' },
+  { value: '4', label: 'молодший сержант', group: 'Чинні звання' },
+  { value: '101', label: 'рядовий', group: 'Старі звання (з документів)' },
+  { value: '102', label: 'єфрейтор', group: 'Старі звання (з документів)' },
+  { value: '99', label: 'Інше звання…', group: 'Старі звання (з документів)' },
+];
 
 const meta: Meta = {
   title: 'Поля форм',
@@ -53,6 +61,18 @@ export const Select: StoryObj<UiSelectComponent> = {
         <ui-select inputId="sb-role" [options]="roles" [(value)]="value" [size]="size" [disabled]="disabled"
           [invalid]="invalid" [clearable]="clearable" [placeholder]="placeholder" />
         <p class="mt-2 font-mono text-xs text-muted">value: {{ value || '—' }}</p>
+      </div>`,
+  }),
+};
+
+export const SelectGroups: StoryObj = {
+  name: 'Список з групами',
+  render: () => ({
+    props: { ranks, value: '2' },
+    template: `
+      <div class="max-w-[360px] pb-72">
+        <label class="label" for="sb-rank">Звання</label>
+        <ui-select inputId="sb-rank" [options]="ranks" [(value)]="value" />
       </div>`,
   }),
 };

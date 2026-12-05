@@ -22,6 +22,18 @@ export interface SelectOption<T extends string = string> {
   markColor?: string;
   /** «Не призначено»: a dashed circle instead of the initials. */
   empty?: boolean;
+  /**
+   * The heading of the group this item belongs to: consecutive items with the same `group` are shown under one
+   * heading that cannot be chosen. Items without it are shown without a heading.
+   */
+  group?: string;
+}
+
+/** A run of consecutive items of one group in a list (the heading is undefined for items without a group). */
+export interface SelectSection<T extends string = string> {
+  group: string | undefined;
+  /** The items with their place in the flat list (the keyboard moves over the flat list). */
+  items: readonly { option: SelectOption<T>; index: number }[];
 }
 
 export type SelectSize = 'sm' | 'md';

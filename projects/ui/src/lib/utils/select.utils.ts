@@ -1,5 +1,5 @@
 import { SELECT_VIEWPORT_MARGIN } from '../constants/select.constants';
-import type { SelectOption } from '../interfaces/select.interface';
+import type { SelectOption, SelectSection } from '../interfaces/select.interface';
 
 export interface UiPanelPlace {
   top: number;
@@ -55,4 +55,24 @@ export function uiTypeAheadIndex(
     if (list[i]!.label.toLocaleLowerCase('uk').startsWith(l)) return i;
   }
   return -1;
+}
+
+/**
+ * Splits a list into runs of consecutive items of the same `group` (in the order of the list). A filtered list
+ * has no empty groups: a group whose items were all filtered out simply has no run.
+ */
+export function uiSelectSections<T extends string>(
+  list: readonly SelectOption<T>[],
+): SelectSection<T>[] {
+  const sections: {
+    group: string | undefined;
+    items: { option: SelectOption<T>; index: number }[];
+  }[] = [];
+  list.forEach((option, index) => {
+    const group = option.group || undefined;
+    const last = sections[sections.length - 1];
+    if (last && last.group === group) last.items.push({ option, index });
+    else sections.push({ group, items: [{ option, index }] });
+  });
+  return sections;
 }

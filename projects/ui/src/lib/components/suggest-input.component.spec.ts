@@ -136,3 +136,54 @@ describe('UiSuggestInputComponent — підказки під час набор�
     expect(t.field.getAttribute('aria-expanded')).toBe('true');
   });
 });
+
+@Component({
+  imports: [UiSuggestInputComponent],
+  template: `<ui-suggest-input [options]="options" [(value)]="value" ariaLabel="Посада" />`,
+})
+class GroupedHostComponent {
+  readonly options: SelectOption[] = [
+    { value: 'a', label: 'Інженер', group: 'Часті' },
+    { value: 'b', label: 'Бухгалтер', group: 'Часті' },
+    { value: 'c', label: 'Інженер-програміст', group: 'Інші' },
+  ];
+  readonly value = signal('');
+}
+
+describe('UiSuggestInputComponent — групи підказок', () => {
+  it('заголовки груп не є підказками; стрілки їх оминають; група без збігів не показується', () => {
+    const fixture = TestBed.createComponent(GroupedHostComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const field = el.querySelector('input') as HTMLInputElement;
+    const key = (k: string) => {
+      field.dispatchEvent(
+        new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }),
+      );
+      fixture.detectChanges();
+    };
+    field.focus();
+    fixture.detectChanges();
+    const groups = () => [...el.querySelectorAll<HTMLElement>('[role=group]')];
+    expect(
+      groups().map((g) =>
+        document.getElementById(g.getAttribute('aria-labelledby')!)?.textContent?.trim(),
+      ),
+    ).toEqual(['Часті', 'Інші']);
+    expect(el.querySelectorAll('[role=option]').length).toBe(3);
+    key('ArrowDown');
+    key('ArrowDown');
+    key('ArrowDown');
+    expect(field.getAttribute('aria-activedescendant')).toBe(
+      el.querySelectorAll('[role=option]')[2]!.id,
+    );
+    key('Enter');
+    expect(fixture.componentInstance.value()).toBe('Інженер-програміст');
+
+    field.value = 'бух';
+    field.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(groups().length).toBe(1);
+    expect(groups()[0]!.textContent).toContain('Часті');
+  });
+});

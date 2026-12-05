@@ -19,14 +19,19 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import type { SelectOption, SelectSize } from '../interfaces/select.interface';
 import { uiInitials } from '../utils/person.utils';
-import { uiPanelPlacement, uiTypeAheadIndex, type UiPanelPlace } from '../utils/select.utils';
+import {
+  uiPanelPlacement,
+  uiSelectSections,
+  uiTypeAheadIndex,
+  type UiPanelPlace,
+} from '../utils/select.utils';
 
 let seq = 0;
 
 /**
  * The drop-down list of the application instead of the native `<select>`: a white panel under the field, the chosen
  * item with a tick, the item under the mouse in the colour of the app; an item may carry the initials of a person,
- * the square of an issue type, a dot or a sign, and a second line. From 9 items — a search box. Keyboard: ↑ ↓ Enter
+ * the square of an issue type, a dot or a sign, and a second line; items with a `group` go under its heading. From 9 items — a search box. Keyboard: ↑ ↓ Enter
  * Esc, letters jump to an item. The panel lives in the top layer (popover), so a modal window or a scrolled column
  * does not cut it; no room below — it opens upwards; on a phone it comes up from the bottom.
  */
@@ -96,6 +101,11 @@ export class UiSelectComponent implements FormValueControl<string> {
       ? all.filter((o) => o.label.toLowerCase().includes(q) || o.hint?.toLowerCase().includes(q))
       : all;
   });
+  /**
+   * The filtered list in runs of one group: a group is drawn under its heading (not an option — the keyboard moves
+   * over `filtered` and never lands on it); a group with nothing left after the search is not drawn.
+   */
+  protected readonly sections = computed(() => uiSelectSections(this.filtered()));
 
   focus(options?: FocusOptions) {
     this.button().nativeElement.focus(options);

@@ -158,3 +158,110 @@ describe('UiSelectComponent — випадний список', () => {
     expect(document.activeElement).toBe(t.trigger);
   });
 });
+
+const ranks: SelectOption[] = [
+  { value: '2', label: 'солдат', group: 'Чинні звання' },
+  { value: '3', label: 'старший солдат', group: 'Чинні звання' },
+  { value: '101', label: 'рядовий', group: 'Старі звання' },
+  { value: '99', label: 'Інше звання…', group: 'Старі звання' },
+];
+
+@Component({
+  imports: [UiSelectComponent],
+  template: `<ui-select
+    ariaLabel="Звання"
+    [options]="ranks"
+    [searchable]="searchable()"
+    [clearable]="true"
+    [(value)]="rank"
+  />`,
+})
+class GroupedHostComponent {
+  readonly ranks = ranks;
+  readonly rank = signal('3');
+  readonly searchable = signal(false);
+}
+
+describe('UiSelectComponent — групи пунктів', () => {
+  const matchMedia = window.matchMedia;
+  const scrollIntoView = Element.prototype.scrollIntoView;
+  beforeEach(() => {
+    Element.prototype.scrollIntoView = () => {};
+    window.matchMedia = ((query: string) =>
+      ({ matches: false, media: query }) as MediaQueryList) as typeof window.matchMedia;
+  });
+  afterEach(() => {
+    window.matchMedia = matchMedia;
+    Element.prototype.scrollIntoView = scrollIntoView;
+    document.body.innerHTML = '';
+  });
+
+  async function openGrouped(searchable = false) {
+    const fixture = TestBed.createComponent(GroupedHostComponent);
+    fixture.componentInstance.searchable.set(searchable);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const trigger = el.querySelector('button[role=combobox]') as HTMLButtonElement;
+    trigger.focus();
+    trigger.click();
+    fixture.detectChanges();
+    await new Promise<void>((r) => queueMicrotask(r));
+    const key = (k: string, target: Element = trigger) => {
+      target.dispatchEvent(
+        new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }),
+      );
+      fixture.detectChanges();
+    };
+    return { fixture, el, trigger, key };
+  }
+
+  it('заголовок групи — перед першим пунктом групи, з role="group" і aria-labelledby, не пункт', async () => {
+    const { el } = await openGrouped();
+    const listbox = el.querySelector('[role=listbox]')!;
+    const groups = [...listbox.querySelectorAll<HTMLElement>(':scope > [role=group]')];
+    expect(groups.length).toBe(2);
+    const [current, old] = groups;
+    expect(
+      document.getElementById(current!.getAttribute('aria-labelledby')!)?.textContent?.trim(),
+    ).toBe('Чинні звання');
+    expect(
+      document.getElementById(old!.getAttribute('aria-labelledby')!)?.textContent?.trim(),
+    ).toBe('Старі звання');
+    expect([...old!.querySelectorAll('[role=option]')].map((o) => o.textContent?.trim())).toEqual([
+      'рядовий',
+      'Інше звання…',
+    ]);
+    // «—» has no group: it stays a direct option of the list, before the groups
+    expect(listbox.firstElementChild?.getAttribute('role')).toBe('option');
+    expect(el.querySelectorAll('[role=option]').length).toBe(5);
+  });
+
+  it('клавіатура переходить між групами, оминаючи заголовки', async () => {
+    const t = await openGrouped();
+    const active = () => t.el.querySelector('[data-active="true"]')?.textContent?.trim() ?? null;
+    expect(active()).toBe('старший солдат');
+    t.key('ArrowDown');
+    expect(active()).toBe('рядовий');
+    t.key('End');
+    expect(active()).toBe('Інше звання…');
+    t.key('ArrowUp');
+    t.key('Enter');
+    expect(t.fixture.componentInstance.rank()).toBe('101');
+  });
+
+  it('пошук ховає групи без збігів', async () => {
+    const t = await openGrouped(true);
+    const search = t.el.querySelector<HTMLInputElement>('[popover] input')!;
+    search.value = 'рядов';
+    search.dispatchEvent(new Event('input'));
+    t.fixture.detectChanges();
+    const groups = [...t.el.querySelectorAll('[role=group]')];
+    expect(groups.length).toBe(1);
+    expect(groups[0]!.textContent).toContain('Старі звання');
+    expect([...t.el.querySelectorAll('[role=option]')].map((o) => o.textContent?.trim())).toEqual([
+      'рядовий',
+    ]);
+    t.key('Enter', search);
+    expect(t.fixture.componentInstance.rank()).toBe('101');
+  });
+});

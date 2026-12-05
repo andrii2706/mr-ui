@@ -10,23 +10,44 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import type { FormValueControl } from '@angular/forms/signals';
 import type { SelectOption } from '../interfaces/select.interface';
+import { uiSelectSections } from '../utils/select.utils';
 
 let nextId = 0;
 
 /**
  * A text field with suggestions from a directory: pick one from the list (by any word of the name or the hint)
  * or type your own text — the value is the text either way. Arrows, Enter and Escape work as in a combobox.
+ * Suggestions with a `group` go under its heading.
  */
 @Component({
   selector: 'ui-suggest-input',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgTemplateOutlet],
   host: {
     class: 'relative block',
     '(document:click)': 'onDocumentClick($event)',
   },
   template: `
+    <ng-template #row let-o let-i="index">
+      <li
+        [id]="listId + '-' + i"
+        role="option"
+        class="cursor-pointer px-3 py-1.5"
+        [class.bg-sunken]="i === active()"
+        [attr.aria-selected]="i === active()"
+        (mousedown)="$event.preventDefault()"
+        (mouseenter)="active.set(i)"
+        (click)="$event.preventDefault(); pick(o)"
+      >
+        <span class="block">{{ o.label }}</span>
+        @if (o.hint) {
+          <span class="block text-xs text-muted">{{ o.hint }}</span>
+        }
+      </li>
+    </ng-template>
     <input
       #field
       class="input"
@@ -53,22 +74,34 @@ let nextId = 0;
         role="listbox"
         class="absolute z-30 mt-1 max-h-72 w-full overflow-y-auto rounded-lg border border-line bg-surface py-1 text-sm shadow-lg"
       >
-        @for (o of matches(); track o.value; let i = $index) {
-          <li
-            [id]="listId + '-' + i"
-            role="option"
-            class="cursor-pointer px-3 py-1.5"
-            [class.bg-sunken]="i === active()"
-            [attr.aria-selected]="i === active()"
-            (mousedown)="$event.preventDefault()"
-            (mouseenter)="active.set(i)"
-            (click)="$event.preventDefault(); pick(o)"
-          >
-            <span class="block">{{ o.label }}</span>
-            @if (o.hint) {
-              <span class="block text-xs text-muted">{{ o.hint }}</span>
+        @for (s of sections(); track $index; let g = $index) {
+          @if (s.group) {
+            <li role="group" class="block" [attr.aria-labelledby]="listId + '-group-' + g">
+              <div
+                [id]="listId + '-group-' + g"
+                role="presentation"
+                class="px-3 pt-2 pb-1 text-xs font-semibold text-muted"
+                (mousedown)="$event.preventDefault()"
+                [class.border-t]="g > 0"
+                [class.border-line]="g > 0"
+              >
+                {{ s.group }}
+              </div>
+              <ul role="none">
+                @for (it of s.items; track it.option.value) {
+                  <ng-container
+                    *ngTemplateOutlet="row; context: { $implicit: it.option, index: it.index }"
+                  />
+                }
+              </ul>
+            </li>
+          } @else {
+            @for (it of s.items; track it.option.value) {
+              <ng-container
+                *ngTemplateOutlet="row; context: { $implicit: it.option, index: it.index }"
+              />
             }
-          </li>
+          }
         }
       </ul>
     }
@@ -106,6 +139,8 @@ export class UiSuggestInputComponent implements FormValueControl<string> {
     if (list.length === 1 && list[0].label === this.value()) return [];
     return list.slice(0, this.limit());
   });
+  /** The suggestions in runs of one group, each under its heading (not an option: arrows never land on it). */
+  protected readonly sections = computed(() => uiSelectSections(this.matches()));
 
   focus(options?: FocusOptions) {
     this.field().nativeElement.focus(options);

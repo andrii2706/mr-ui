@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { SelectOption } from '../interfaces/select.interface';
-import { uiPanelPlacement, uiTypeAheadIndex } from './select.utils';
+import { uiPanelPlacement, uiSelectSections, uiTypeAheadIndex } from './select.utils';
 
 const opts = { gap: 6, maxHeight: 320 };
 
@@ -44,5 +44,33 @@ describe('uiTypeAheadIndex', () => {
 
   it('gives -1 when no item starts with the letter', () => {
     expect(uiTypeAheadIndex(list, 'щ', 0)).toBe(-1);
+  });
+});
+
+describe('uiSelectSections', () => {
+  const list: SelectOption[] = [
+    { value: '', label: '—' },
+    { value: '0', label: 'Солдат', group: 'Чинні' },
+    { value: '1', label: 'Сержант', group: 'Чинні' },
+    { value: '90', label: 'Рядовий', group: 'Старі' },
+    { value: '99', label: 'Інше', group: 'Старі' },
+  ];
+
+  it('puts consecutive items of one group under one heading, keeping their place in the flat list', () => {
+    const sections = uiSelectSections(list);
+    expect(sections.map((s) => s.group)).toEqual([undefined, 'Чинні', 'Старі']);
+    expect(sections[1]!.items.map((i) => i.index)).toEqual([1, 2]);
+    expect(sections[2]!.items.map((i) => [i.option.value, i.index])).toEqual([
+      ['90', 3],
+      ['99', 4],
+    ]);
+  });
+
+  it('has no empty groups after filtering and one section for a list without groups', () => {
+    expect(uiSelectSections(list.filter((o) => o.group === 'Старі')).map((s) => s.group)).toEqual([
+      'Старі',
+    ]);
+    expect(uiSelectSections([{ value: 'a', label: 'A' }]).map((s) => s.group)).toEqual([undefined]);
+    expect(uiSelectSections([])).toEqual([]);
   });
 });

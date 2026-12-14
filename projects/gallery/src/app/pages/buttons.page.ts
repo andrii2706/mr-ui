@@ -67,6 +67,10 @@ import {
         <ui-icon-button label="Більше">+</ui-icon-button>
         <ui-menu [actions]="actions" label="Дії: Олена Вигадана" />
       </div>
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <ui-menu [actions]="documents" text="Сформувати документ" icon="file" />
+        <ui-menu [actions]="rowActions" label="Дії: Тарас Приклад" />
+      </div>
     </section>
   `,
 })
@@ -78,6 +82,29 @@ export class ButtonsPage {
     { label: 'Відкрити картку', icon: 'user', run: () => undefined },
     { label: 'Завантажити PDF', icon: 'download', run: () => undefined },
     { label: 'Видалити', icon: 'trash', danger: true, run: () => undefined },
+  ];
+  /** Groups under headers: a labelled button opens them. */
+  protected readonly documents: MenuAction[] = [
+    { label: 'Наказ про прийняття', group: 'При прийнятті', run: () => undefined },
+    { label: 'Трудовий договір', group: 'При прийнятті', run: () => undefined },
+    { label: 'Наказ про відпустку', group: 'Під час роботи', run: () => undefined },
+    { label: 'Довідка з місця роботи', group: 'Під час роботи', run: () => undefined },
+    { label: 'Наказ про звільнення', group: 'Звільнення', run: () => undefined },
+  ];
+  /** A submenu in a row menu, and a page with query params. */
+  protected readonly rowActions: MenuAction[] = [
+    { label: 'Відкрити картку', icon: 'user', link: '/buttons' },
+    {
+      label: 'Оформити відпустку',
+      icon: 'calendar',
+      link: '/buttons',
+      queryParams: { tab: 'vacations' },
+    },
+    {
+      label: 'Сформувати документ',
+      icon: 'file',
+      children: this.documents.slice(0, 4).map(({ group: _, ...a }) => a),
+    },
   ];
 
   protected work() {

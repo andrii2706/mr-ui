@@ -13,17 +13,25 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import type { MenuAction, MenuPosition } from '../interfaces/menu.interface';
-import { uiMenuPosition, uiOrderedActions } from '../utils/menu.utils';
+import type { UiIconName } from '../interfaces/icon.interface';
+import type { MenuAction, MenuPosition, MenuTriggerVariant } from '../interfaces/menu.interface';
+import { uiMenuPosition, uiMenuSections } from '../utils/menu.utils';
 import { UiIconComponent } from './icon.component';
 
 /** Only one row menu is open at a time (a table cell may stop the click that would close the other). */
 let openMenu: UiMenuComponent | null = null;
 
 /**
- * The «⋯» menu of a table row instead of a row of buttons: actions, pages and files of one record.
- * Keyboard: Enter / Space / ↓ open it, ↑ ↓ Home End move, Esc closes, Tab leaves.
+ * A menu of actions, pages and files of one record: the «⋯» of a table row, or a labelled button
+ * («Сформувати документ ▾») with `text`. Items may stand in groups under headers (`group`) and open a submenu
+ * (`children`), which takes the place of the list.
+ * Keyboard: Enter / Space / ↓ open it, ↑ ↓ Home End move (headers are skipped), → opens a submenu, ← comes back,
+ * Esc closes, Tab leaves.
  * The menu is fixed to the window, so a table that scrolls sideways does not cut it off; it follows its button.
+ *
+ * ```html
+ * <ui-menu [actions]="documents" text="Сформувати документ" icon="file" />
+ * ```
  */
 @Component({
   selector: 'ui-menu',
@@ -38,8 +46,16 @@ let openMenu: UiMenuComponent | null = null;
 })
 export class UiMenuComponent {
   readonly actions = input.required<readonly MenuAction[]>();
-  /** For screen readers and the tooltip: «Дії: Олена Вигадана». */
+  /** For screen readers and the tooltip of the «⋯» button: «Дії: Олена Вигадана». */
   readonly label = input('Дії');
+  /** Words on the button instead of the «⋯» icon: «Сформувати документ» (it is then the button's name). */
+  readonly text = input('');
+  /** With `text`: an icon before the words. */
+  readonly icon = input<UiIconName | null>(null);
+  /** With `text`: the look of the button. */
+  readonly variant = input<MenuTriggerVariant>('secondary');
+  /** With `text`: the small button. */
+  readonly small = input(false);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
@@ -48,12 +64,17 @@ export class UiMenuComponent {
 
   protected readonly open = signal(false);
   protected readonly position = signal<MenuPosition>({ right: 0, top: 0, bottom: null });
-  protected readonly items = computed(() => uiOrderedActions(this.actions()));
-  /** The divider goes before the first destructive item (when something stands before it). */
-  protected readonly dividerAt = computed(() => {
-    const index = this.items().findIndex((a) => a.danger);
-    return index > 0 ? index : -1;
-  });
+  /** The submenus opened, the deepest last. */
+  protected readonly path = signal<readonly MenuAction[]>([]);
+  protected readonly parent = computed(() => this.path().at(-1) ?? null);
+  protected readonly sections = computed(() =>
+    uiMenuSections(this.parent()?.children ?? this.actions()),
+  );
+  protected readonly triggerClass = computed(() =>
+    this.text()
+      ? `btn btn-${this.variant()} cursor-pointer${this.small() ? ' btn-sm' : ''}`
+      : 'icon-btn cursor-pointer',
+  );
   protected readonly menuId = `ui-menu-${Math.random().toString(36).slice(2, 9)}`;
 
   /** The page or the table scrolled: the menu follows its button, and closes once the button is out of sight. */
@@ -71,15 +92,14 @@ export class UiMenuComponent {
   }
 
   private show(focus: 'first' | 'last' = 'first') {
-    if (!this.items().length) return;
+    if (!this.actions().length) return;
     openMenu?.close();
     openMenu = this;
+    this.path.set([]);
     this.open.set(true);
     this.place();
     document.addEventListener('scroll', this.onScroll, true);
-    afterNextRender(() => this.focusItem(focus === 'first' ? 0 : -1), {
-      injector: this.injector,
-    });
+    this.focusAfterRender(focus === 'first' ? 0 : -1);
   }
 
   protected place() {
@@ -100,6 +120,7 @@ export class UiMenuComponent {
   close(refocus = false) {
     if (!this.open()) return;
     this.open.set(false);
+    this.path.set([]);
     if (openMenu === this) openMenu = null;
     document.removeEventListener('scroll', this.onScroll, true);
     if (refocus) this.trigger().nativeElement.focus({ preventScroll: true });
@@ -107,9 +128,33 @@ export class UiMenuComponent {
 
   protected select(action: MenuAction) {
     if (action.disabled) return;
+    if (action.children?.length) return this.enter(action);
     // a page or a file: the link does the work; an action — after the menu is closed (it may ask to confirm)
     this.close(!action.link && !action.href);
     action.run?.();
+  }
+
+  /** Opens a submenu in place of the list; the focus goes to its first item. */
+  protected enter(action: MenuAction) {
+    if (action.disabled || !action.children?.length) return;
+    this.path.update((path) => [...path, action]);
+    this.focusAfterRender(1); // 0 is «назад»
+  }
+
+  /** Back to the list the submenu was opened from, the focus on the item that opened it. */
+  protected back() {
+    const left = this.parent();
+    if (!left) return;
+    this.path.update((path) => path.slice(0, -1));
+    afterNextRender(
+      () => {
+        const items = this.enabledItems();
+        (items.find((el) => el.dataset['submenu'] === left.label) ?? items[0])?.focus({
+          preventScroll: true,
+        });
+      },
+      { injector: this.injector },
+    );
   }
 
   protected onTriggerKeydown(event: KeyboardEvent) {
@@ -121,7 +166,8 @@ export class UiMenuComponent {
 
   protected onMenuKeydown(event: KeyboardEvent) {
     const items = this.enabledItems();
-    const current = items.indexOf(document.activeElement as HTMLElement);
+    const focused = document.activeElement as HTMLElement;
+    const current = items.indexOf(focused);
     switch (event.key) {
       case 'ArrowDown':
         event.preventDefault();
@@ -139,6 +185,23 @@ export class UiMenuComponent {
         event.preventDefault();
         this.focusItem(items.length - 1);
         break;
+      case 'ArrowRight': {
+        const label = focused?.dataset['submenu'];
+        const action = this.sections()
+          .flatMap((s) => s.items)
+          .find((a) => a.children?.length && a.label === label);
+        if (action) {
+          event.preventDefault();
+          this.enter(action);
+        }
+        break;
+      }
+      case 'ArrowLeft':
+        if (this.parent()) {
+          event.preventDefault();
+          this.back();
+        }
+        break;
       case 'Escape':
         event.preventDefault();
         event.stopPropagation();
@@ -151,7 +214,8 @@ export class UiMenuComponent {
   }
 
   protected onDocumentClick(event: MouseEvent) {
-    if (this.open() && !this.host.nativeElement.contains(event.target as Node)) this.close();
+    // the path, not the target: a click that opens a submenu removes its own item before the event gets here
+    if (this.open() && !event.composedPath().includes(this.host.nativeElement)) this.close();
   }
 
   private enabledItems(): HTMLElement[] {
@@ -161,9 +225,14 @@ export class UiMenuComponent {
       : [];
   }
 
-  /** -1 — the last one. */
+  /** -1 — the last one; past the end — the first one. */
   private focusItem(index: number) {
+    const items = this.enabledItems();
     // without scrolling: the menu stands inside a table that scrolls sideways, and its scroll would close it
-    this.enabledItems().at(index)?.focus({ preventScroll: true });
+    (items.at(index) ?? items[0])?.focus({ preventScroll: true });
+  }
+
+  private focusAfterRender(index: number) {
+    afterNextRender(() => this.focusItem(index), { injector: this.injector });
   }
 }

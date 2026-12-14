@@ -15,6 +15,9 @@ let seq = 0;
  * A modal window of the application (the native `<dialog>`: the page behind is out of reach, the focus stays inside,
  * Esc closes). The heading with a sign in the colour of the tone, the content, the buttons below
  * (`<div modal-footer>`). On a phone it comes up from the bottom across the width.
+ *
+ * The content has room above and below by default. `bodyClass` adds classes to it (`py-0` for a list from edge
+ * to edge, `pt-6`); the CSS property `--ui-modal-body-pad` sets that room for every window of an app.
  */
 @Component({
   selector: 'ui-modal',
@@ -105,7 +108,11 @@ let seq = 0;
             </svg>
           </button>
         </div>
-        <div class="app-modal-body px-5 sm:px-6" [class.sm:pl-[82px]]="!!icon() && !wide()">
+        <div
+          class="app-modal-body px-5 sm:px-6"
+          [class]="bodyClass()"
+          [class.sm:pl-[82px]]="!!icon() && !wide()"
+        >
           <ng-content />
         </div>
         <div class="app-modal-footer">
@@ -122,6 +129,8 @@ export class UiModalComponent {
   readonly icon = input<ModalIcon | null>(null);
   /** A form: wider, the content from the left edge. */
   readonly wide = input(false);
+  /** Extra classes for the content area: `py-0`, `pt-6`, `space-y-4`. */
+  readonly bodyClass = input('');
   /** Esc, the cross, a click outside. */
   readonly closed = output<void>();
 

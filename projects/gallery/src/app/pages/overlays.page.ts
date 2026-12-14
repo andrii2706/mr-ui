@@ -48,7 +48,7 @@ import {
 
     <ui-modal [open]="open()" heading="Нова колонка" icon="info" (closed)="open.set(false)">
       <p modal-lead class="mt-1.5 text-sm text-muted">Колонка з’явиться праворуч на дошці.</p>
-      <div class="pt-4">
+      <div>
         <label class="label" for="g-col">Назва</label>
         <input id="g-col" class="input" value="Перевірка" />
       </div>

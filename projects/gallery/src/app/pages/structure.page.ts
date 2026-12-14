@@ -44,6 +44,9 @@ import {
         <ui-nav-item link="/structure" icon="board" hint="TES">Дошка</ui-nav-item>
         <ui-nav-item link="/x-workload" icon="calendar" badge="нове">Завантаження</ui-nav-item>
         <ui-nav-item link="/x-billing" icon="file" [dot]="true">Оплата</ui-nav-item>
+        <p class="mt-3 mb-1 px-3 text-xs font-semibold text-muted">variant="bar" (oblik, kadry)</p>
+        <ui-nav-item link="/structure" icon="user" variant="bar">Працівники</ui-nav-item>
+        <ui-nav-item link="/x-staffing" icon="board" variant="bar">Штатний розпис</ui-nav-item>
       </nav>
       <div class="flex min-w-0 flex-col gap-5">
         <ui-stepper [steps]="['Файл', 'Перевірка', 'Імпорт']" [current]="step()" />

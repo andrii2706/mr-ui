@@ -1,8 +1,14 @@
 import { UI_DEFAULT_PHONE_CODE, UI_PHONE_COUNTRIES } from '../constants/phone.constants';
 import type { PhoneParts } from '../interfaces/phone.interface';
 
-/** Codes from the longest: «+380…» must not be taken for «+38…» of another country. */
-const CODES = UI_PHONE_COUNTRIES.map((c) => c.code).sort((a, b) => b.length - a.length);
+/**
+ * Codes from the longest: «+380…» must not be taken for «+38…» of another country.
+ * Sorted on first use, so importing the package runs nothing at all.
+ */
+let codes: readonly string[] | null = null;
+function phoneCodes(): readonly string[] {
+  return (codes ??= UI_PHONE_COUNTRIES.map((c) => c.code).sort((a, b) => b.length - a.length));
+}
 
 /** «+380671234567» → { code: '380', national: '671234567' }; an unknown code keeps all digits. */
 export function uiSplitPhone(value: string | null | undefined): PhoneParts {
@@ -10,7 +16,7 @@ export function uiSplitPhone(value: string | null | undefined): PhoneParts {
   if (!normalized.startsWith('+'))
     return { code: UI_DEFAULT_PHONE_CODE, national: normalized.replace(/\D/g, '') };
   const digits = normalized.slice(1);
-  const code = CODES.find((c) => digits.startsWith(c));
+  const code = phoneCodes().find((c) => digits.startsWith(c));
   return code ? { code, national: digits.slice(code.length) } : { code: '', national: digits };
 }
 

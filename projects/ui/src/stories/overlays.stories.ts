@@ -78,7 +78,7 @@ export const ConfirmAndToasts: StoryObj = {
 
 export const Modal: StoryObj<UiModalComponent> = {
   name: 'Вікно',
-  args: { heading: 'Нова колонка', tone: 'brand', icon: 'info', wide: false },
+  args: { heading: 'Нова колонка', tone: 'brand', icon: 'info', wide: false, bodyClass: '' },
   argTypes: {
     tone: { control: 'inline-radio', options: ['brand', 'warning', 'danger'] },
     icon: {
@@ -90,9 +90,9 @@ export const Modal: StoryObj<UiModalComponent> = {
     props: { ...args, open: signal(false) },
     template: `
       <ui-button variant="primary" (click)="open.set(true)">Відкрити вікно</ui-button>
-      <ui-modal [open]="open()" [heading]="heading" [tone]="tone" [icon]="icon" [wide]="wide" (closed)="open.set(false)">
+      <ui-modal [open]="open()" [heading]="heading" [tone]="tone" [icon]="icon" [wide]="wide" [bodyClass]="bodyClass" (closed)="open.set(false)">
         <p modal-lead class="mt-1.5 text-sm text-muted">Колонка з’явиться праворуч на дошці.</p>
-        <div class="pt-4">
+        <div>
           <label class="label" for="sb-col">Назва</label>
           <input id="sb-col" class="input" value="Перевірка" />
         </div>

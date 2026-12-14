@@ -7,7 +7,9 @@ import { UiButtonComponent } from '../lib/components/button.component';
 import { UiCopyrightComponent } from '../lib/components/copyright.component';
 import { UiNavItemComponent } from '../lib/components/nav-item.component';
 import { UiPageHeaderComponent } from '../lib/components/page-header.component';
+import { UiSaveBarComponent } from '../lib/components/save-bar.component';
 import { UiSegmentedComponent } from '../lib/components/segmented.component';
+import { UiShellComponent } from '../lib/components/shell.component';
 import { UiStepperComponent } from '../lib/components/stepper.component';
 import { UiTableComponent } from '../lib/components/table.component';
 import { UiTabsComponent } from '../lib/components/tabs.component';
@@ -25,7 +27,9 @@ const meta: Meta = {
         UiCopyrightComponent,
         UiNavItemComponent,
         UiPageHeaderComponent,
+        UiSaveBarComponent,
         UiSegmentedComponent,
+        UiShellComponent,
         UiStepperComponent,
         UiTableComponent,
         UiTabsComponent,
@@ -130,6 +134,10 @@ export const NavItems: StoryObj<UiNavItemComponent> = {
         <ui-nav-item link="/workload" icon="calendar" badge="нове">Завантаження</ui-nav-item>
         <ui-nav-item link="/billing" icon="file" dot="warning">Оплата</ui-nav-item>
       </nav>
+      <nav class="card mt-4 max-w-[260px] p-3" aria-label="Розділи (суворий стиль)">
+        <ui-nav-item link="/" icon="user" [exact]="true" variant="bar">Працівники</ui-nav-item>
+        <ui-nav-item link="/staffing" icon="board" variant="bar">Штатний розпис</ui-nav-item>
+      </nav>
       <ui-copyright class="mt-4" />`,
   }),
 };
@@ -145,5 +153,31 @@ export const BadgesAvatars: StoryObj<UiBadgeComponent> = {
       <div class="mt-4 flex items-center gap-2">
         <ui-avatar name="Олена Вигадана" [size]="32" /><ui-avatar name="Тарас Приклад" /><ui-avatar [size]="24" />
       </div>`,
+  }),
+};
+
+export const ShellAndSaveBar: StoryObj<UiSaveBarComponent> = {
+  name: 'Каркас і панель збереження',
+  render: () => ({
+    template: `
+      <ui-shell>
+        <nav shell-nav class="h-full border-r border-line bg-surface p-3" aria-label="Розділи">
+          <ui-nav-item link="/" icon="user" [exact]="true" variant="bar">Працівники</ui-nav-item>
+          <ui-nav-item link="/staffing" icon="board" variant="bar">Штатний розпис</ui-nav-item>
+        </nav>
+        <div class="p-6">
+          <h1 class="text-xl">Картка працівника</h1>
+          <p class="mt-2 max-w-prose text-sm text-muted">
+            Панель стоїть унизу вікна праворуч від меню (--ui-sidebar-width), хоч яка коротка колонка, у якій вона в розмітці.
+          </p>
+          <ui-save-bar>
+            Зміни не збережено
+            <div save-bar-actions>
+              <ui-button>Скасувати</ui-button>
+              <ui-button variant="primary">Зберегти</ui-button>
+            </div>
+          </ui-save-bar>
+        </div>
+      </ui-shell>`,
   }),
 };

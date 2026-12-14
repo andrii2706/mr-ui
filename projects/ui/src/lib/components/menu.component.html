@@ -1,17 +1,30 @@
 <button
   #trigger
   type="button"
-  class="icon-btn cursor-pointer"
   aria-haspopup="menu"
-  [class.!bg-sunken]="open()"
+  [class]="triggerClass()"
+  [class.!bg-sunken]="open() && !text()"
   [attr.aria-expanded]="open()"
   [attr.aria-controls]="open() ? menuId : null"
-  [attr.aria-label]="label()"
-  [title]="label()"
+  [attr.aria-label]="text() ? null : label()"
+  [attr.title]="text() ? null : label()"
   (click)="toggle()"
   (keydown)="onTriggerKeydown($event)"
 >
-  <ui-icon name="more" [size]="18" />
+  @if (text()) {
+    @if (icon(); as i) {
+      <ui-icon [name]="i" [size]="16" />
+    }
+    {{ text() }}
+    <ui-icon
+      name="chevronDown"
+      class="transition-transform"
+      [class.rotate-180]="open()"
+      [size]="16"
+    />
+  } @else {
+    <ui-icon name="more" [size]="18" />
+  }
 </button>
 
 @if (open()) {
@@ -21,54 +34,108 @@
     class="fixed z-50 w-64 max-w-[calc(100vw-16px)] overflow-y-auto rounded-xl border border-line bg-surface py-1 text-left text-sm whitespace-normal shadow-lg"
     style="max-height: min(70vh, 420px)"
     [id]="menuId"
-    [attr.aria-label]="label()"
+    [attr.aria-label]="parent()?.label ?? (text() || label())"
     [style.right.px]="position().right"
+    [style.left.px]="position().left"
     [style.top.px]="position().top"
     [style.bottom.px]="position().bottom"
     (keydown)="onMenuKeydown($event)"
   >
-    @for (a of items(); track a.label; let i = $index) {
-      @if (i === dividerAt()) {
+    @if (parent(); as p) {
+      <button
+        type="button"
+        role="menuitem"
+        tabindex="-1"
+        class="menu-item cursor-pointer font-semibold"
+        (click)="back()"
+      >
+        <ui-icon class="mt-0.5" name="chevronLeft" [size]="16" />
+        <span class="min-w-0"><span class="sr-only">Назад: </span>{{ p.label }}</span>
+      </button>
+      <div role="separator" class="my-1 border-t border-line"></div>
+    }
+    @for (s of sections(); track $index; let g = $index) {
+      @if (g > 0) {
         <div role="separator" class="my-1 border-t border-line"></div>
       }
-      @if (a.link && !a.disabled) {
-        <a
-          role="menuitem"
-          tabindex="-1"
-          class="menu-item cursor-pointer"
-          [routerLink]="a.link"
-          (click)="select(a)"
-        >
-          <ng-container *ngTemplateOutlet="content; context: { $implicit: a }" />
-        </a>
-      } @else if (a.href && !a.disabled) {
-        <a
-          role="menuitem"
-          tabindex="-1"
-          class="menu-item cursor-pointer"
-          download
-          [href]="a.href"
-          (click)="select(a)"
-        >
-          <ng-container *ngTemplateOutlet="content; context: { $implicit: a }" />
-        </a>
+      @if (s.group) {
+        <div role="group" [attr.aria-labelledby]="menuId + '-group-' + g">
+          <div
+            [id]="menuId + '-group-' + g"
+            role="presentation"
+            class="px-3 pt-1.5 pb-1 text-xs font-semibold text-muted"
+          >
+            {{ s.group }}
+          </div>
+          @for (a of s.items; track $index) {
+            <ng-container *ngTemplateOutlet="item; context: { $implicit: a }" />
+          }
+        </div>
       } @else {
-        <button
-          type="button"
-          role="menuitem"
-          tabindex="-1"
-          class="menu-item"
-          [class.cursor-pointer]="!a.disabled"
-          [class.text-danger]="a.danger"
-          [attr.aria-disabled]="a.disabled || null"
-          (click)="select(a)"
-        >
-          <ng-container *ngTemplateOutlet="content; context: { $implicit: a }" />
-        </button>
+        @for (a of s.items; track $index) {
+          <ng-container *ngTemplateOutlet="item; context: { $implicit: a }" />
+        }
       }
     }
   </div>
 }
+
+<ng-template #item let-a>
+  @if (a.children?.length) {
+    <button
+      type="button"
+      role="menuitem"
+      tabindex="-1"
+      aria-haspopup="menu"
+      aria-expanded="false"
+      class="menu-item"
+      [class.cursor-pointer]="!a.disabled"
+      [attr.data-submenu]="a.label"
+      [attr.aria-disabled]="a.disabled || null"
+      (click)="select(a)"
+    >
+      <ng-container *ngTemplateOutlet="content; context: { $implicit: a }" />
+      <ui-icon class="mt-0.5 ml-auto shrink-0 text-muted" name="chevronRight" [size]="16" />
+    </button>
+  } @else if (a.link && !a.disabled) {
+    <a
+      role="menuitem"
+      tabindex="-1"
+      class="menu-item cursor-pointer"
+      [class.text-danger]="a.danger"
+      [routerLink]="a.link"
+      [queryParams]="a.queryParams"
+      [fragment]="a.fragment"
+      (click)="select(a)"
+    >
+      <ng-container *ngTemplateOutlet="content; context: { $implicit: a }" />
+    </a>
+  } @else if (a.href && !a.disabled) {
+    <a
+      role="menuitem"
+      tabindex="-1"
+      class="menu-item cursor-pointer"
+      download
+      [href]="a.href"
+      (click)="select(a)"
+    >
+      <ng-container *ngTemplateOutlet="content; context: { $implicit: a }" />
+    </a>
+  } @else {
+    <button
+      type="button"
+      role="menuitem"
+      tabindex="-1"
+      class="menu-item"
+      [class.cursor-pointer]="!a.disabled"
+      [class.text-danger]="a.danger"
+      [attr.aria-disabled]="a.disabled || null"
+      (click)="select(a)"
+    >
+      <ng-container *ngTemplateOutlet="content; context: { $implicit: a }" />
+    </button>
+  }
+</ng-template>
 
 <ng-template #content let-a>
   @if (a.icon) {

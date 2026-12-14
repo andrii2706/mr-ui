@@ -25,7 +25,7 @@ import { UiModalComponent } from './modal.component';
             </p>
           }
           @if (c.typeToConfirm; as t) {
-            <form class="pt-4" (submit)="$event.preventDefault(); ready() && service.answer(true)">
+            <form (submit)="$event.preventDefault(); ready() && service.answer(true)">
               <label class="label" for="confirm-typed">{{ t.label }}</label>
               <input
                 id="confirm-typed"

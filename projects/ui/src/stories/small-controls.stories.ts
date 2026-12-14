@@ -56,3 +56,49 @@ export const Menu: StoryObj<UiMenuComponent> = {
     template: `<div class="flex justify-end pr-24 pb-64"><ui-menu [actions]="actions" label="Дії: Олена Вигадана" /></div>`,
   }),
 };
+
+const documents: MenuAction[] = [
+  { label: 'Наказ про прийняття', group: 'При прийнятті', run: () => undefined },
+  { label: 'Трудовий договір', group: 'При прийнятті', run: () => undefined },
+  { label: 'Наказ про відпустку', group: 'Під час роботи', run: () => undefined },
+  { label: 'Довідка з місця роботи', group: 'Під час роботи', run: () => undefined },
+  { label: 'Наказ про звільнення', group: 'Звільнення', run: () => undefined },
+  { label: 'Згода на обробку даних', group: 'Конфіденційність', run: () => undefined },
+];
+
+export const MenuWithText: StoryObj<UiMenuComponent> = {
+  name: 'Меню з кнопки зі словами, групи',
+  args: { text: 'Сформувати документ', icon: 'file', variant: 'secondary', small: false },
+  argTypes: { variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost'] } },
+  render: (args) => ({
+    props: { ...args, documents },
+    template: `<div class="pb-96"><ui-menu [actions]="documents" [text]="text" [icon]="icon" [variant]="variant" [small]="small" /></div>`,
+  }),
+};
+
+const rowActions: MenuAction[] = [
+  { label: 'Відкрити картку', icon: 'user', link: '/employees/7' },
+  {
+    label: 'Оформити відпустку',
+    icon: 'calendar',
+    link: '/employees/7',
+    queryParams: { tab: 'vacations' },
+  },
+  {
+    label: 'Сформувати документ',
+    icon: 'file',
+    children: [
+      ...documents.slice(2, 4).map(({ group: _, ...a }) => a),
+      { label: 'Інший документ…', run: () => undefined },
+    ],
+  },
+  { label: 'Звільнити', icon: 'trash', danger: true, run: () => undefined },
+];
+
+export const MenuWithSubmenu: StoryObj<UiMenuComponent> = {
+  name: 'Меню «⋯» з підменю',
+  render: () => ({
+    props: { rowActions },
+    template: `<div class="flex justify-end pr-24 pb-64"><ui-menu [actions]="rowActions" label="Дії: Олена Вигадана" /></div>`,
+  }),
+};

@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import type { UiIconName } from '../interfaces/icon.interface';
+import type { UiNavItemVariant } from '../interfaces/nav.interface';
 import { UiIconComponent } from './icon.component';
 
 /**
@@ -13,6 +14,9 @@ import { UiIconComponent } from './icon.component';
  *   <ui-nav-item link="/workload" icon="calendar" badge="нове">Завантаження</ui-nav-item>
  * </nav>
  * ```
+ *
+ * `variant="bar"` — the look of the strict side menus (oblik, kadry): the current page on a quiet background with
+ * a bar of the module colour on the left.
  */
 @Component({
   selector: 'ui-nav-item',
@@ -22,7 +26,7 @@ import { UiIconComponent } from './icon.component';
   template: `
     <a
       [routerLink]="link()"
-      routerLinkActive="!bg-brand-100 !text-brand-700 font-semibold"
+      [routerLinkActive]="activeClass()"
       [routerLinkActiveOptions]="{ exact: exact() }"
       ariaCurrentWhenActive="page"
       class="flex cursor-pointer items-center gap-2.5 rounded-[11px] px-3 py-2 text-sm font-medium whitespace-nowrap text-muted no-underline hover:bg-sunken hover:text-ink"
@@ -62,4 +66,12 @@ export class UiNavItemComponent {
   readonly hint = input('');
   /** Something waits there (an invoice to pay): a dot in this colour; null / false — nothing. */
   readonly dot = input<boolean | 'warning' | 'danger' | null>(null);
+  /** The look of the current page: `soft` (Аврора) or `bar` (the strict style of oblik and kadry). */
+  readonly variant = input<UiNavItemVariant>('soft');
+
+  protected readonly activeClass = computed(() =>
+    this.variant() === 'bar'
+      ? '!bg-sunken font-semibold !text-ink shadow-[inset_3px_0_0_var(--color-brand-600)]'
+      : '!bg-brand-100 !text-brand-700 font-semibold',
+  );
 }

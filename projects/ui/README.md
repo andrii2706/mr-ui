@@ -86,3 +86,29 @@ provideHttpClient(withInterceptors([apiInterceptor, uiActivityInterceptor]));
 ```
 
 Перехід через код (вихід, бездіяльність): `inject(UiActivityService).leave('Портал', 'portal')` перед `location.assign(...)`.
+
+## Каркас застосунку й панель збереження (0.7.0)
+
+```html
+<!-- app.component: меню фіксоване ліворуч від 768 px, сторінка поруч -->
+<ui-shell>
+  <nav shell-nav aria-label="Розділи">
+    <ui-nav-item link="/employees" icon="users" variant="bar">Працівники</ui-nav-item>
+  </nav>
+  <main id="main" tabindex="-1"><router-outlet /></main>
+</ui-shell>
+
+<!-- довга форма: панель унизу вікна праворуч від меню, хоч яка коротка колонка, у якій вона стоїть -->
+<ui-save-bar>
+  Зміни не збережено
+  <div save-bar-actions>
+    <ui-button (click)="reset()">Скасувати</ui-button>
+    <ui-button variant="primary" type="submit">Зберегти</ui-button>
+  </div>
+</ui-save-bar>
+```
+
+Ширина меню — одна змінна `--ui-shell-nav-width` (16rem; або `navWidth="240px"`). Застосунок з вузькою смугою
+задає її сам: `.ui-shell { --ui-shell-nav-width: 72px } @media (min-width: 1280px) { .ui-shell { --ui-shell-nav-width: 16rem } }`.
+`ui-shell` передає її як `--ui-sidebar-width` — це місце ліворуч, яке лишають вільним `ui-save-bar` і власні фіксовані
+панелі застосунку (`left: var(--ui-sidebar-width)`), тож ніде більше не треба повторювати `md:left-64`.

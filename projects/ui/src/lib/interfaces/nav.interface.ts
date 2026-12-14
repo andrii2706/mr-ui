@@ -22,3 +22,9 @@ export interface UiBreadcrumb {
 
 /** The colour of a badge: the meaning, not a hue. */
 export type UiBadgeTone = 'neutral' | 'brand' | 'ok' | 'info' | 'warning' | 'danger';
+
+/**
+ * The look of the current page in `ui-nav-item`: `soft` — a tinted pill (Аврора); `bar` — a quiet background with
+ * a bar of the module colour on the left, as the side menus of «Військовий облік» and «Облік працівників».
+ */
+export type UiNavItemVariant = 'soft' | 'bar';

@@ -18,12 +18,13 @@ let seq = 0;
   host: { class: 'block' },
   template: `
     <label
-      class="flex cursor-pointer items-start gap-2.5 text-sm"
+      class="flex cursor-pointer items-start text-sm"
+      [class]="switch() ? 'gap-2.5' : 'gap-2'"
       [class.cursor-not-allowed]="disabled()"
     >
       <input
         type="checkbox"
-        [class]="switch() ? 'app-switch mt-px' : 'checkbox mt-0.5'"
+        [class]="switch() ? 'app-switch mt-px' : 'checkbox'"
         [attr.role]="switch() ? 'switch' : null"
         [id]="inputId"
         [checked]="checked()"
@@ -33,7 +34,7 @@ let seq = 0;
         (change)="checked.set($any($event.target).checked)"
         (blur)="touch.emit()"
       />
-      <span class="min-w-0">
+      <span class="min-w-0" [class.opacity-50]="disabled()">
         <ng-content />
         @if (hint()) {
           <span [id]="inputId + '-hint'" class="block text-xs text-muted">{{ hint() }}</span>

@@ -65,6 +65,16 @@ import {
         <ui-checkbox [switch]="true" [(checked)]="mails" hint="Раз на день, о 9:00">
           Листи про нові задачі
         </ui-checkbox>
+        <ui-checkbox [indeterminate]="true" hint="Обрано 2 з 3">Усі документи</ui-checkbox>
+        <ui-checkbox [disabled]="true" [checked]="true">Недоступно</ui-checkbox>
+        <div role="radiogroup" aria-label="Формат файлу" class="flex gap-5 text-sm">
+          <label class="flex items-center gap-2"
+            ><input type="radio" class="radio" name="g-format" checked /> Word (.docx)</label
+          >
+          <label class="flex items-center gap-2"
+            ><input type="radio" class="radio" name="g-format" /> PDF</label
+          >
+        </div>
       </div>
     </div>
   `,

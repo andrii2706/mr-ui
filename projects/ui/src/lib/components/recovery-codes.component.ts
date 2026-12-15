@@ -34,10 +34,10 @@ import { UiIconComponent } from './icon.component';
         <ui-icon name="download" /> Зберегти файлом
       </button>
     </div>
-    <label class="mt-5 flex items-start gap-3 text-sm">
+    <label class="mt-5 flex items-start gap-2 text-sm">
       <input
         type="checkbox"
-        class="checkbox mt-0.5"
+        class="checkbox"
         [checked]="saved()"
         (change)="saved.set($any($event.target).checked)"
       />

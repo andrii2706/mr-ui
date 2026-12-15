@@ -896,18 +896,60 @@
     color: var(--ui-danger);
   }
 
-  /* the tick and the dot: the native control in the colour of the module (keyboard and screen readers as usual) */
+  /* the tick and the dot: a box drawn by the theme over the native control (keyboard, forms and screen readers as
+     usual) — 20 px with its 14 px tick at the root's 15 px, larger with «Доступність» › bigger text. The border is
+     --ui-field, as on the inputs: --ui-line-strong is below the 3:1 a control needs. The tick and the dash are
+     --ui-check-mark / --ui-check-dash (below): light on the module colour, dark in a dark theme */
   .checkbox,
   .radio {
-    width: 1rem;
-    height: 1rem;
+    appearance: none;
+    display: inline-block;
+    width: calc(20rem / 15);
+    height: calc(20rem / 15);
+    margin: 0;
     flex-shrink: 0;
+    border: 1px solid var(--ui-field);
+    border-radius: 6px;
+    background: var(--ui-surface) no-repeat center / calc(14rem / 15) calc(14rem / 15);
+    vertical-align: middle;
     cursor: pointer;
-    accent-color: var(--ui-brand-600);
+    transition:
+      background-color 0.12s,
+      border-color 0.12s;
+  }
+  .radio {
+    border-radius: 999px;
+  }
+  .checkbox:hover:not(:disabled),
+  .radio:hover:not(:disabled),
+  label:hover > .checkbox:not(:disabled),
+  label:hover > .radio:not(:disabled) {
+    border-color: var(--ui-brand-600);
+  }
+  .checkbox:checked,
+  .checkbox:indeterminate {
+    border-color: var(--ui-brand-600);
+    background-color: var(--ui-brand-600);
+    background-image: var(--ui-check-mark);
+  }
+  .checkbox:indeterminate {
+    background-image: var(--ui-check-dash);
+  }
+  .radio:checked {
+    border-width: 6px;
+    border-color: var(--ui-brand-600);
   }
   .checkbox:disabled,
   .radio:disabled {
     cursor: not-allowed;
+    opacity: 0.5;
+  }
+  /* Windows contrast themes drop the colours of a drawn box: the system's own control instead */
+  @media (forced-colors: active) {
+    .checkbox,
+    .radio {
+      appearance: auto;
+    }
   }
 
   /* a number on the overview (Працюють 148) */
@@ -1037,9 +1079,12 @@ dialog.app-modal::backdrop {
 dialog.app-modal[open] .app-modal-panel {
   animation: app-modal-in 160ms ease-out;
 }
+/* the heading and the buttons stay, only the content scrolls: its scrollbar never runs past the rounded corners */
 .app-modal-panel {
+  display: flex;
+  flex-direction: column;
   max-height: calc(100dvh - 2rem);
-  overflow: auto;
+  overflow: hidden;
   border: 1px solid var(--ui-line);
   border-radius: calc(var(--ui-radius-box) + 2px);
   background: var(--ui-surface);
@@ -1051,6 +1096,16 @@ dialog.app-modal[open] .app-modal-panel {
   .app-modal-body {
     padding-block: var(--ui-modal-body-pad, 1rem 0.25rem);
   }
+}
+.app-modal-head,
+.app-modal-footer {
+  flex: none;
+}
+.app-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .app-modal-body:empty {
   display: none;
@@ -1172,7 +1227,63 @@ dialog.app-modal[open] .app-modal-panel {
   color: var(--ui-ink);
 }
 
-/* a switch (on / off) of a setting: a checkbox with role="switch" */
+/* scrollbars of every app: 8 px, no arrows, a round thumb 2 px off the edges on a clear track (6 px in drop-down
+   lists); hover --ui-muted, drag --ui-brand-600. Chrome, Edge and Safari take ::-webkit-scrollbar. Firefox has only
+   scrollbar-width / -color, given to it alone: from Chrome 121 a scrollbar-color turns ::-webkit-scrollbar off */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: var(--ui-line-strong);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ui-muted);
+}
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--ui-brand-600);
+}
+:is([role='listbox'], .app-select-drop *, .app-select-sheet *)::-webkit-scrollbar {
+  width: 6px;
+}
+:is([role='listbox'], .app-select-drop *, .app-select-sheet *)::-webkit-scrollbar-thumb {
+  border-width: 1px;
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ui-line-strong) transparent;
+  }
+}
+
+/* the tick and the dash of .checkbox: --ui-on-brand of the light themes, and a dark ink on the light module colour of
+   the dark ones (a url() cannot take a var(), so both are written out) */
+:root {
+  --ui-check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17 19 7'/%3E%3C/svg%3E");
+  --ui-check-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode='light']) {
+    --ui-check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0d1a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17 19 7'/%3E%3C/svg%3E");
+    --ui-check-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0d1a' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
+  }
+}
+:root[data-mode='dark'] {
+  --ui-check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0d1a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17 19 7'/%3E%3C/svg%3E");
+  --ui-check-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0d1a' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
+}
+
+/* a switch (on / off) of a setting: a checkbox with role="switch". Off: --ui-field, as the border of a .checkbox */
 .app-switch {
   appearance: none;
   position: relative;
@@ -1180,7 +1291,7 @@ dialog.app-modal[open] .app-modal-panel {
   width: 36px;
   height: 20px;
   border-radius: 999px;
-  background: var(--ui-line-strong);
+  background: var(--ui-field);
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -1265,19 +1376,13 @@ dialog.app-modal[open] .app-modal-panel {
   outline: var(--ui-focus-width) solid var(--ui-focus);
   outline-offset: 2px;
 }
-:where(
-  button,
-  [role='button'],
-  a.btn,
-  .btn,
-  [role='tab'],
-  [role='menuitem'],
-  .checkbox,
-  .radio,
-  .toggle
-) {
+:where(button, [role='button'], a.btn, .btn, [role='tab'], [role='menuitem'], .toggle) {
   min-height: var(--ui-target);
   min-width: var(--ui-target);
+}
+/* a tick or a dot is 20 px: its target is the whole line with its words (ui-checkbox), at least --ui-target high */
+label:has(> :is(.checkbox, .radio)) {
+  min-height: var(--ui-target);
 }
 :where(button, [role='button'], .btn, summary, label:has(input)) {
   cursor: pointer;
